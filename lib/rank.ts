@@ -1,10 +1,8 @@
-import { keywords, tokens } from './text.ts';
+import { tokens } from './text.ts';
+import { answerBoost, normalizedTerms, relevantOnly, similarQuote } from './smart.ts';
 import type { Source, EvidencePack } from './types.ts';
 
-// Light inflection normalization improves lexical recall without adding generated text.
-function rankTerms(text:string):string[] {
-  return keywords(text).map(word=>word.length>4 && word.endsWith('ies') ? word.slice(0,-3)+'y' : word.length>3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0,-1) : word).map(word=>/^cool(?:ing|ed)?$/.test(word)?'cool':word);
-}
+const rankTerms = normalizedTerms;
 // Keep exact, contiguous source excerpts. Headings and menu fragments never qualify.
 export function passages(text: string, maxChars = 480): string[] {
   const out: string[] = [];
@@ -44,23 +42,13 @@ export function rankPassages(query: string, sources: Source[]): {source: Source;
     let score=0, matched=0;
     for(const word of q) { const tf=c.words.filter(w=>w===word).length; if(tf) matched++; const idf=Math.log(1+(chunks.length-(df.get(word) ?? 0)+0.5)/((df.get(word) ?? 0)+0.5)); score += idf*(tf*2.2)/(tf+1.2*(0.25+0.75*c.words.length/avg)); }
     score *= (matched/q.length) * (c.source.freshness === 'recent' ? 1.12 : c.source.freshness === 'this-year' ? 1.06 : c.source.freshness === 'older' ? 0.94 : 1);
-    return {source:c.source,quote:c.quote,score:matched>=Math.min(2,q.length) ? score : 0};
+    return {source:c.source,quote:c.quote,score:matched>=Math.min(2,q.length) && matched/q.length>=0.4 ? score*answerBoost(query,c.quote) : 0};
   }).filter(c=>c.score>0).sort((a,b)=>b.score-a.score || a.source.url.localeCompare(b.source.url));
 }
-function similar(a: string,b: string): boolean {
-  const normalize=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-  if(/\b(?:not|never|no)\b/i.test(a)!==/\b(?:not|never|no)\b/i.test(b)) return false;
-  if(JSON.stringify(a.match(/\b\d+(?:\.\d+)?\b/g))!==JSON.stringify(b.match(/\b\d+(?:\.\d+)?\b/g))) return false;
-  const x=normalize(a),y=normalize(b);
-  if(x.includes(y) || y.includes(x)) return true;
-  const grams=(s:string)=>{const words=s.split(' ');return new Set(words.slice(0,-2).map((_,i)=>words.slice(i,i+3).join(' ')));};
-  const left=grams(x), right=grams(y);
-  return [...left].filter(w=>right.has(w)).length/Math.max(1,Math.min(left.size,right.size))>=0.75;
-}
 export function packEvidence(query: string, budgetTokens: number, sources: Source[], warnings: string[] = []): EvidencePack {
-  const ranked=rankPassages(query,sources);
+  const ranked=relevantOnly(rankPassages(query,sources), row=>row.score);
   const unique: typeof ranked=[];
-  for(const candidate of ranked) if(!unique.some(existing=>similar(existing.quote,candidate.quote))) unique.push(candidate);
+  for(const candidate of ranked) if(!unique.some(existing=>similarQuote(existing.quote,candidate.quote))) unique.push(candidate);
   const sourceCount=new Set(unique.map(c=>c.source.url)).size;
   const cap=sourceCount>1 ? Math.floor(budgetTokens/2) : budgetTokens;
   type Choice={score:number;picks:EvidencePack['results']};
@@ -104,11 +92,14 @@ export function packEvidence(query: string, budgetTokens: number, sources: Sourc
     }
     bundles=next;
   }
-  let usedTokens=budgetTokens;
-  while(usedTokens>0 && (!bundles[usedTokens] || (sourceCount>1 && bundles[usedTokens]!.peak>usedTokens/2))) usedTokens--;
+  let usedTokens=0;
+  for(let cost=1;cost<=budgetTokens;cost++) {
+    const bundle=bundles[cost];
+    if(bundle && (sourceCount<=1 || bundle.peak<=cost/2) && bundle.score>(bundles[usedTokens]?.score ?? 0)) usedTokens=cost;
+  }
   const results=(bundles[usedTokens]?.picks ?? []).sort((a,b)=>b.relevanceScore-a.relevanceScore);
   const full=sources.reduce((sum,s)=>sum+s.fullTokens,0);
   const messages=[...warnings];
-  if(!results.length) messages.push('No complete, relevant passages fit this budget and source balance. Try a broader query or a larger budget.');
+  if(!results.length) messages.push('Evidence is too weak or no complete passages fit this budget and source balance. Try a specific question, another source, or a larger budget.');
   return {query,budgetTokens,usedTokens,savedTokens:Math.max(0,full-usedTokens),results,warnings:messages};
 }

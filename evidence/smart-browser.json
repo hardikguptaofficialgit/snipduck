@@ -1,0 +1,188 @@
+{
+  "recordedAt": "2026-12-29T19:18:44.206Z",
+  "server": "next start (production)",
+  "checks": [
+    {
+      "label": "landing-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "violations": [],
+      "main": null
+    },
+    {
+      "label": "results-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "violations": [],
+      "main": {
+        "width": 760,
+        "left": 340,
+        "right": 1100
+      }
+    },
+    {
+      "label": "hover-results-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "violations": [],
+      "main": {
+        "width": 760,
+        "left": 340,
+        "right": 1100
+      }
+    },
+    {
+      "label": "landing-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "violations": [],
+      "main": null
+    },
+    {
+      "label": "results-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "violations": [],
+      "main": {
+        "width": 358,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "label": "hover-results-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "violations": [],
+      "main": {
+        "width": 358,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "label": "grouping-cutoff-answer-span",
+      "width": 390,
+      "scrollWidth": 390,
+      "violations": [],
+      "main": {
+        "width": 358,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "label": "five-default-six-expanded-source-grouping-cutoff-citations-exact-span",
+      "passed": true
+    },
+    {
+      "label": "results-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "violations": [],
+      "main": {
+        "width": 288,
+        "left": 16,
+        "right": 304
+      }
+    },
+    {
+      "label": "results-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "violations": [],
+      "main": {
+        "width": 328,
+        "left": 16,
+        "right": 344
+      }
+    },
+    {
+      "label": "results-width-390",
+      "width": 390,
+      "scrollWidth": 390,
+      "violations": [],
+      "main": {
+        "width": 358,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "label": "results-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "violations": [],
+      "main": {
+        "width": 720,
+        "left": 24,
+        "right": 744
+      }
+    },
+    {
+      "label": "results-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "violations": [],
+      "main": {
+        "width": 760,
+        "left": 132,
+        "right": 892
+      }
+    },
+    {
+      "label": "results-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "violations": [],
+      "main": {
+        "width": 760,
+        "left": 340,
+        "right": 1100
+      }
+    },
+    {
+      "label": "weak-evidence",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "violations": [],
+      "main": {
+        "width": 760,
+        "left": 340,
+        "right": 1100
+      }
+    },
+    {
+      "label": "empty-evidence",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "violations": [],
+      "main": {
+        "width": 760,
+        "left": 340,
+        "right": 1100
+      }
+    },
+    {
+      "label": "query-suggestion-chip-submits",
+      "passed": true
+    },
+    {
+      "label": "direct-results-no-landing-artwork",
+      "artworkRequests": 0
+    },
+    {
+      "label": "real-local-verification-and-extraction",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "smart-landing-desktop.png",
+    "smart-results-desktop.png",
+    "smart-landing-mobile.png",
+    "smart-results-mobile.png",
+    "smart-answer-span-mobile.png"
+  ],
+  "errors": [],
+  "searchEvidence": "Browser-only replay of the preserved real response in evidence/snipduck-browser.json; synthetic fixtures exercise pagination, spans and weak/empty states. Production retrieval is unchanged except smart ranking."
+}
