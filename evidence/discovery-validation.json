@@ -1,0 +1,45 @@
+{
+  "recordedAt": "2026-12-29T18:40:51.443Z",
+  "tests": {
+    "total": 143,
+    "passed": 143,
+    "failed": 0,
+    "added": 15,
+    "log": "discovery-tests.txt"
+  },
+  "typecheck": {
+    "passed": true,
+    "log": "discovery-typecheck.txt"
+  },
+  "productionBuild": {
+    "passed": true,
+    "log": "discovery-build.txt"
+  },
+  "browser": {
+    "checks": 67,
+    "pageErrors": [],
+    "screenshots": 14,
+    "report": "discovery-browser.json",
+    "profile": "temporary regular Chromium profile",
+    "offlineEmulation": "Playwright service-worker network instrumentation enabled"
+  },
+  "pwa": {
+    "installabilityErrors": [],
+    "offlineFallbackPassed": true,
+    "themeColor": "#faf6ed"
+  },
+  "design": {
+    "background": "Artwork only on landing; all six non-landing routes have zero bg.webp requests and flat cream computed backgrounds.",
+    "styleViolations": [],
+    "responsiveWidths": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+    ]
+  },
+  "searchEvidence": "Browser-only replay of the preserved live production response in evidence/snipduck-browser.json. App/API retrieval remains real.",
+  "scope": "Local implementation and production browser verification; no deployment or new live-provider reliability claim."
+}

@@ -1,0 +1,20 @@
+{
+  "checks": 67,
+  "errors": [],
+  "screenshots": [
+    "discovery-home-desktop.png",
+    "discovery-results-desktop.png",
+    "discovery-home-mobile.png",
+    "discovery-results-mobile.png",
+    "discovery-injection-mobile.png",
+    "discovery-history-desktop.png",
+    "discovery-agents-desktop.png",
+    "discovery-benchmarks-desktop.png",
+    "discovery-claim-desktop.png",
+    "discovery-benchmarks-mobile.png",
+    "discovery-for-agents-mobile.png",
+    "discovery-claim-check-mobile.png",
+    "discovery-why-quote-desktop.png",
+    "discovery-shortcuts-desktop.png"
+  ]
+}
