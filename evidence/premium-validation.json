@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-12-29T17:48:47.907Z",
+  "tests": {
+    "command": "npm test",
+    "passed": 119,
+    "failed": 0,
+    "added": 8
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "passed": true
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true
+  },
+  "browser": {
+    "report": "evidence/premium-browser.json",
+    "viewportStateAudits": 43,
+    "pageErrors": [],
+    "horizontalOverflow": false,
+    "forbiddenComputedEffects": 0,
+    "sourceStyleAudit": {
+      "files": 12,
+      "violations": []
+    }
+  },
+  "screenshots": [
+    "premium-home-desktop.png",
+    "premium-results-desktop.png",
+    "premium-home-mobile.png",
+    "premium-results-mobile.png",
+    "premium-injection-mobile.png"
+  ],
+  "resultsProvenance": "Browser-only replay of the preserved live production response in evidence/snipduck-browser.json. App/API retrieval remains real.",
+  "deploymentNote": "Set NEXT_PUBLIC_SITE_URL before building for the canonical metadata, robots and sitemap origin."
+}

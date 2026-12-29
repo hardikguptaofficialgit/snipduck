@@ -1,0 +1,279 @@
+{
+  "sourceStyleAudit": {
+    "files": 12,
+    "violations": []
+  },
+  "recordedAt": "2026-12-29T17:48:47.907Z",
+  "server": "next start (production)",
+  "checks": [
+    {
+      "label": "home-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "results-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "home-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "results-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "loading-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "error-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "empty-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "claim-supported-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "claim-contradicted-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "claim-unsupported-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "injection-before-after-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "agents-copy-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-premium-page-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-premium-page-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-premium-page-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-premium-page-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-premium-page-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "reduced-motion-keyboard-focus",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    }
+  ],
+  "screenshots": [
+    "premium-home-desktop.png",
+    "premium-results-desktop.png",
+    "premium-home-mobile.png",
+    "premium-results-mobile.png",
+    "premium-injection-mobile.png"
+  ],
+  "errors": [],
+  "resultsScreenshotSource": "Browser-only replay of the preserved live production response in evidence/snipduck-browser.json. App/API retrieval remains real.",
+  "liveResponseCapturedAt": "2026-12-29T17:34:23.002Z",
+  "endpointAndMetadataChecks": "Health, no-store, robots, sitemap, OG/Twitter logo metadata and styled 404 passed."
+}

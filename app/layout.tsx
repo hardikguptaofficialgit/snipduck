@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
 import './globals.css';
-export const metadata: Metadata={title:'SnipDuck — Search that snips the proof.',description:'Search that snips the proof. Exact quotes, clear sources, and evidence that fits your token budget. No API keys required.',icons:{icon:'/logo.webp'}};
-export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="en"><body><a href="#main" className="skip-link">Skip to content</a>{children}</body></html>;}
+import { siteUrl } from '../lib/site';
+export const metadata: Metadata={title:'SnipDuck — Search that snips the proof.',description:'Search that snips the proof. Exact quotes, clear sources, and evidence that fits your token budget. No API keys required.',metadataBase:new URL(siteUrl),openGraph:{type:'website',siteName:'SnipDuck',title:'SnipDuck — Search that snips the proof.',description:'A little less noise. A lot more proof. Exact quotes and clear sources for your token budget.',images:[{url:'/logo.webp',width:1600,height:1600,alt:'SnipDuck duck logo'}]},twitter:{card:'summary',title:'SnipDuck — Search that snips the proof.',description:'Exact quotes, clear sources, less noise.',images:['/logo.webp']},icons:{icon:'/logo.webp',apple:'/logo.webp'}};
+export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="en"><body><div className="ambient" aria-hidden="true"><span/><span/><span/><span/></div><a href="#main" className="skip-link">Skip to content</a>{children}</body></html>;}

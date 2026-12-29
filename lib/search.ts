@@ -142,10 +142,12 @@ export async function discover(query: string, load: typeof fetchHtml = fetchHtml
   const warnings: string[]=[];
   const merged: SearchHit[]=[];
   const queryTerms=[...new Set(keywords(query))];
+  const deadline=Date.now()+20000;
   for(const provider of ['bing-rss','wikipedia','hn-algolia','brave','bing','duckduckgo'] as const) {
     try {
       const endpoint=provider==='bing-rss' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&format=rss` : provider==='wikipedia' ? `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=6&format=json` : provider==='hn-algolia' ? `https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(query)}&hitsPerPage=6` : provider==='brave' ? `https://search.brave.com/search?q=${encodeURIComponent(query)}&source=web` : provider==='bing' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&count=6` : `https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(query)}`;
-      const {html}=await load(endpoint);
+      if(Date.now()>=deadline) {warnings.push('Search providers took too long; try again in a moment.');break;}
+      const {html}=await load(endpoint,0,Math.min(deadline,Date.now()+5000));
       const hits=parseSearchResults(html,provider).filter(hit=>{
         const words=new Set(keywords(`${hit.title} ${hit.snippet}`));
         return queryTerms.filter(term=>words.has(term)).length>=Math.min(2,Math.ceil(queryTerms.length/2));
@@ -171,6 +173,7 @@ export function validateQuery(query: unknown): string {
   return query.trim();
 }
 export function validateBudget(value: unknown = 800): number {
+  if(!['number','string'].includes(typeof value) || (typeof value==='string' && !/^\d+$/.test(value))) throw new Error('Budget must be a whole number between 1 and 4000.');
   const budget=Number(value);
   if(!Number.isInteger(budget) || budget<1 || budget>4000) throw new Error('Budget must be a whole number between 1 and 4000.');
   return budget;
