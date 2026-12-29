@@ -5,7 +5,7 @@ import { packEvidence } from './rank.ts';
 import { DEMO_HTML, isDemoUrl } from './demo.ts';
 import type { EvidencePack, Source } from './types.ts';
 export type SearchHit = {title:string;url:string;snippet:string};
-type SearchProvider = 'bing-rss'|'brave'|'bing'|'duckduckgo';
+type SearchProvider = 'bing-rss'|'wikipedia'|'hn-algolia'|'brave'|'bing'|'duckduckgo';
 function unwrapLink(href: string, provider: SearchProvider): string | null {
   try {
     let url=new URL(href,provider.startsWith('bing') ? 'https://www.bing.com' : provider==='brave' ? 'https://search.brave.com' : 'https://lite.duckduckgo.com');
@@ -92,9 +92,32 @@ function parseBingRss(xml:string): SearchHit[] {
   }
   return stack.length ? [] : hits;
 }
+function parseApiResults(json:string, provider:'wikipedia'|'hn-algolia'): SearchHit[] {
+  const data=JSON.parse(json);
+  const rows=provider==='wikipedia' ? data?.query?.search : data?.hits;
+  if(!Array.isArray(rows)) return [];
+  const hits: SearchHit[]=[];
+  for(const row of rows) {
+    if(!row || typeof row!=='object' || typeof row.title!=='string') continue;
+    const title=plainText(row.title);
+    if(!title) continue;
+    let href:string;
+    if(provider==='wikipedia') href=`https://en.wikipedia.org/wiki/${encodeURIComponent(row.title.replace(/ /g,'_'))}`;
+    else if(typeof row.url==='string' && row.url.trim()) href=row.url;
+    else if(typeof row.objectID==='string' && /^\d+$/.test(row.objectID)) href=`https://news.ycombinator.com/item?id=${row.objectID}`;
+    else continue;
+    // API URLs must be absolute; navigation/unsafe URLs use the common filter.
+    if(!/^https?:\/\//i.test(href)) continue;
+    const url=unwrapLink(href,provider);
+    if(url) hits.push({title,url,snippet:plainText(typeof row.snippet==='string' ? row.snippet : typeof row.story_text==='string' ? row.story_text : '')});
+  }
+  return hits;
+}
 export function parseSearchResults(html: string, provider: SearchProvider): SearchHit[] {
   const results: SearchHit[]=[];
-  if(provider==='bing-rss') {
+  if(provider==='wikipedia' || provider==='hn-algolia') {
+    results.push(...parseApiResults(html,provider));
+  } else if(provider==='bing-rss') {
     results.push(...parseBingRss(html));
   } else if(provider==='bing') {
     for(const block of html.matchAll(/<li\b[^>]*class\s*=\s*["'][^"']*\bb_algo\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
@@ -116,20 +139,24 @@ export function parseSearchResults(html: string, provider: SearchProvider): Sear
 }
 export async function discover(query: string, load: typeof fetchHtml = fetchHtml): Promise<{hits:SearchHit[];warnings:string[]}> {
   const warnings: string[]=[];
-  for(const provider of ['bing-rss','brave','bing','duckduckgo'] as const) {
+  const merged: SearchHit[]=[];
+  const queryTerms=[...new Set(keywords(query))];
+  for(const provider of ['bing-rss','wikipedia','hn-algolia','brave','bing','duckduckgo'] as const) {
     try {
-      const endpoint=provider==='bing-rss' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&format=rss` : provider==='brave' ? `https://search.brave.com/search?q=${encodeURIComponent(query)}&source=web` : provider==='bing' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&count=6` : `https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(query)}`;
+      const endpoint=provider==='bing-rss' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&format=rss` : provider==='wikipedia' ? `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=6&format=json` : provider==='hn-algolia' ? `https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(query)}&hitsPerPage=6` : provider==='brave' ? `https://search.brave.com/search?q=${encodeURIComponent(query)}&source=web` : provider==='bing' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&count=6` : `https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(query)}`;
       const {html}=await load(endpoint);
-      const queryTerms=[...new Set(keywords(query))];
       const hits=parseSearchResults(html,provider).filter(hit=>{
         const words=new Set(keywords(`${hit.title} ${hit.snippet}`));
         return queryTerms.filter(term=>words.has(term)).length>=Math.min(2,Math.ceil(queryTerms.length/2));
       });
-      if(hits.length) return {hits,warnings};
-      warnings.push(`${provider}: no parseable results matching query terms; the provider may be blocking or rewriting the query.`);
+      for(const hit of hits) {
+        if(!merged.some(existing=>existing.url===hit.url) && merged.length<6) merged.push(hit);
+      }
+      if(merged.length===6 || hits.length>=3) return {hits:merged,warnings};
+      if(!hits.length) warnings.push(`${provider}: no parseable results matching query terms; the provider may be blocking or rewriting the query.`);
     } catch(error) {warnings.push(`${provider}: ${error instanceof Error ? error.message : 'Search unavailable.'}`);}
   }
-  return {hits:[],warnings};
+  return {hits:merged,warnings};
 }
 export async function fetchSource(url: string, title=''): Promise<Source> {
   const parsed=new URL(url);
@@ -150,7 +177,7 @@ export function validateBudget(value: unknown = 800): number {
 export async function search(query: string, budgetTokens=800, io: {discover: typeof discover; fetchSource: typeof fetchSource} = {discover,fetchSource}): Promise<EvidencePack> {
   query=validateQuery(query);budgetTokens=validateBudget(budgetTokens);
   const {hits,warnings}=await io.discover(query);
-  const sources=await Promise.all(hits.slice(0,4).map(async hit=>{
+  const sources=await Promise.all(hits.slice(0,6).map(async hit=>{
     try {const source=await io.fetchSource(hit.url,hit.title); if(!source.text) warnings.push(`${hit.url}: no readable text after filtering.`);return source;}
     catch(error){warnings.push(`${hit.url}: ${error instanceof Error ? error.message : 'Page unavailable.'}`);return null;}
   }));

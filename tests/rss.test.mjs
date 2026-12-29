@@ -42,16 +42,17 @@ test('Bing RSS runs first with encoded query and returns fixture results without
 });
 test('Bing RSS uses title and description overlap and rejects a lone generic match',async()=>{
  const result=await discover('urban trees cooling cities',async url=>({url,html:rss(item('Trees','https://example.com/generic','Gardening advice')+item('Urban','https://example.com/relevant','Cooling through shade'))}));
- assert.deepEqual(result.hits.map(hit=>hit.url),['https://example.com/relevant']);assert.deepEqual(result.warnings,[]);
+ assert.deepEqual(result.hits.map(hit=>hit.url),['https://example.com/relevant']);assert.equal(result.warnings.length,5);
 });
 test('empty, unrelated, malformed and HTTP-failing RSS falls through to Brave with warnings',async()=>{
  for(const first of [rss(''),rss(item('Trees','https://example.com/unrelated','Gardening')),'<rss><channel>',new Error('HTTP 503')]) {
   const calls=[];const result=await discover('urban trees cooling cities',async url=>{
    calls.push(url);
    if(url.includes('format=rss')) {if(first instanceof Error) throw first;return {url,html:first};}
+   if(!url.includes('brave.com')) return {url,html:'{}'};
    return {url,html:'<div class="snippet"><a class="result-header" href="https://example.com/brave"><div class="title">Urban trees cooling cities</div></a></div>'};
   });
-  assert.equal(calls.length,2);assert.ok(calls[1].includes('search.brave.com'));assert.equal(result.hits[0].url,'https://example.com/brave');
-  assert.equal(result.warnings.length,1);assert.match(result.warnings[0],first instanceof Error?/bing-rss: HTTP 503/:/bing-rss: no parseable results matching query terms/);
+  assert.equal(calls.length,6);assert.ok(calls[3].includes('search.brave.com'));assert.equal(result.hits[0].url,'https://example.com/brave');
+  assert.equal(result.warnings.length,5);assert.match(result.warnings[0],first instanceof Error?/bing-rss: HTTP 503/:/bing-rss: no parseable results matching query terms/);
  }
 });

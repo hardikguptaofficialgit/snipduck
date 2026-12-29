@@ -1,0 +1,12 @@
+{
+  "query": {
+    "search": [
+      {"title": "Urban forest", "snippet": "Urban <span class=\"searchmatch\">trees</span> provide cooling &amp; shade in cities."},
+      {"title": "Tree (plant)", "snippet": "Urban trees reduce heat."},
+      {"title": "Café & trees", "snippet": "Cooling in cities."},
+      {"title": "Urban forest", "snippet": "Duplicate trees."},
+      {"title": "", "snippet": "Missing title"},
+      null
+    ]
+  }
+}

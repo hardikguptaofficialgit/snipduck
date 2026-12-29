@@ -32,26 +32,26 @@ test('proxy path fetches a validated hostname without local DNS and configures t
  assert.deepEqual(await fetchHtml('https://public-name.invalid/page'),{html:'<p>Live text</p>',url:'https://public-name.invalid/page'});
  assert.equal(mocked.mock.callCount(),1);
 });
-test('proxy path accepts RSS/XML response types and advertises them in Accept',async t=>{
+test('proxy path accepts RSS/XML/JSON response types and advertises them in Accept',async t=>{
  proxyEnv(t,{HTTPS_PROXY:'http://proxy:3128'});
  const xml='<rss><channel /></rss>';
  const mocked=stubFetch(t,async()=>new Response(xml));
- for(const type of ['application/rss+xml; charset=utf-8','application/xml','text/xml; charset=UTF-8']) {
+ for(const type of ['application/rss+xml; charset=utf-8','application/xml','text/xml; charset=UTF-8','application/json; charset=utf-8']) {
   mocked.mock.mockImplementation(async(_url,options)=>{
-   assert.match(options.headers.Accept,/application\/rss\+xml/);
+   assert.match(options.headers.Accept,/application\/rss\+xml/);assert.match(options.headers.Accept,/application\/json/);
    return new Response(xml,{headers:{'content-type':type}});
   });
   assert.equal((await fetchHtml('https://www.bing.com/search?q=trees&format=rss')).html,xml);
  }
 });
-test('direct pinned connections accept RSS/XML response types',async t=>{
+test('direct pinned connections accept RSS/XML/JSON response types',async t=>{
  proxyEnv(t);
  t.mock.method(dns,'lookup',async()=>[{address:'93.184.216.34',family:4}]);
  syncBuiltinESMExports();
  t.after(()=>{t.mock.restoreAll();syncBuiltinESMExports();});
  let contentType='';
  t.mock.method(https,'get',(_url,options,callback)=>{
-  assert.match(options.headers.Accept,/application\/rss\+xml/);
+  assert.match(options.headers.Accept,/application\/rss\+xml/);assert.match(options.headers.Accept,/application\/json/);
   const request=new EventEmitter();
   queueMicrotask(()=>{
    const response=new EventEmitter();response.statusCode=200;response.headers={'content-type':contentType};
@@ -59,7 +59,7 @@ test('direct pinned connections accept RSS/XML response types',async t=>{
   });
   return request;
  });
- for(const type of ['application/rss+xml; charset=utf-8','application/xml','text/xml; charset=UTF-8']) {
+ for(const type of ['application/rss+xml; charset=utf-8','application/xml','text/xml; charset=UTF-8','application/json; charset=utf-8']) {
   contentType=type;assert.equal((await fetchHtml('https://www.bing.com/search?q=trees&format=rss')).html,'<rss><channel /></rss>');
  }
 });

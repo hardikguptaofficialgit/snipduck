@@ -1,0 +1,15 @@
+{
+  "hits": [
+    {"title": "Urban trees &amp; cooling", "url": "https://example.com/trees#discussion", "objectID": "101"},
+    {"title": "Ask HN: Urban trees", "url": null, "objectID": "102", "story_text": "Trees provide <b>cooling</b> in cities."},
+    {"title": "Urban trees", "objectID": "103"},
+    {"title": "Urban trees", "url": "", "objectID": "104"},
+    {"title": "Duplicate urban trees", "url": "https://example.com/trees#other", "objectID": "105"},
+    {"title": "Unsafe urban trees", "url": "javascript:alert(1)", "objectID": "106"},
+    {"title": "Unsafe urban trees", "url": "https://user:pass@example.com", "objectID": "107"},
+    {"title": "Relative urban trees", "url": "/relative", "objectID": "108"},
+    {"title": null, "url": "https://example.com/no-title", "objectID": "109"},
+    {"title": "Invalid fallback urban trees", "url": null, "objectID": "../bad"},
+    null
+  ]
+}

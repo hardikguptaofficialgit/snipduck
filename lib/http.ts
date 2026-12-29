@@ -2,8 +2,8 @@ import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 import http from 'node:http';
 import https from 'node:https';
-const ACCEPT='text/html,application/xhtml+xml,application/rss+xml,application/xml,text/xml,text/plain;q=0.8';
-const TEXT_CONTENT_TYPE=/^(?:text\/(?:html|plain|xml)|application\/(?:xhtml\+xml|rss\+xml|xml))(?:\s*;|$)/i;
+const ACCEPT='text/html,application/xhtml+xml,application/json,application/rss+xml,application/xml,text/xml,text/plain;q=0.8';
+const TEXT_CONTENT_TYPE=/^(?:text\/(?:html|plain|xml)|application\/(?:xhtml\+xml|rss\+xml|xml|json))(?:\s*;|$)/i;
 export const USER_AGENT='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 CiteDuck/1.0';
 export function isPublicAddress(ip: string): boolean {
   const normalized=ip.toLowerCase();
@@ -49,7 +49,7 @@ async function fetchViaProxy(url: URL, redirects: number, deadline: number): Pro
     }
     if(!response.ok) {await response.body?.cancel();throw new Error(`Source returned HTTP ${response.status}.`);}
     if(!TEXT_CONTENT_TYPE.test(response.headers.get('content-type') ?? '')) {
-      await response.body?.cancel();throw new Error('Source is not an HTML, XML or text page.');
+      await response.body?.cancel();throw new Error('Source is not an HTML, XML, JSON or text page.');
     }
     const chunks: Uint8Array[]=[];let length=0;
     const reader=response.body?.getReader();
@@ -87,7 +87,7 @@ export async function fetchHtml(value: string, redirects=0, deadline=Date.now()+
       const status=res.statusCode ?? 0;
       if(status>=300 && status<400 && res.headers.location) {res.resume(); resolve({html:'',location:res.headers.location,status}); return;}
       if(status<200 || status>=300) {res.resume(); reject(new Error(`Source returned HTTP ${status}.`));return;}
-      if(!TEXT_CONTENT_TYPE.test(res.headers['content-type'] ?? '')) {res.resume();reject(new Error('Source is not an HTML, XML or text page.'));return;}
+      if(!TEXT_CONTENT_TYPE.test(res.headers['content-type'] ?? '')) {res.resume();reject(new Error('Source is not an HTML, XML, JSON or text page.'));return;}
       const chunks: Buffer[]=[]; let length=0;
       res.on('data',(chunk: Buffer)=>{length+=chunk.length; if(length>2_000_000) request.destroy(new Error('Source exceeds the 2 MB page limit.')); else chunks.push(chunk);});
       res.on('end',()=>resolve({html:Buffer.concat(chunks).toString('utf8'),status}));
