@@ -1,0 +1,57 @@
+{
+  "recordedAt": "2026-12-29T18:12:59.833Z",
+  "tests": {
+    "command": "npm test",
+    "passed": 119,
+    "failed": 0
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "passed": true
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true,
+    "nextVersion": "16.5.3"
+  },
+  "browser": {
+    "report": "evidence/glass-browser.json",
+    "audits": 47,
+    "pageErrors": [],
+    "horizontalOverflow": false,
+    "forbiddenComputedEffects": 0,
+    "visibleBorders": 0,
+    "unfocusedOutlines": 0,
+    "hoverAndPressTransforms": 0,
+    "sourceStyleAudit": {
+      "files": 12,
+      "violations": []
+    },
+    "viewportWidths": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "recordedAt": "2026-12-29T18:12:21.570Z"
+  },
+  "design": {
+    "background": "/bg.webp",
+    "backgroundLayout": "Fixed viewport layer, cover, centered; no CSS gradients",
+    "logo": "Direct image, circular crop, transparent CSS fill, multiply blend; no frame or container",
+    "glass": "Translucent cream fill; backdrop-filter blur(24px) saturate(155%); borderless",
+    "type": "System sans UI; serif wordmark only",
+    "motion": "Color/opacity transitions and opacity-only fade-in; reduced-motion respected",
+    "focus": "Soft terracotta CSS outline; no shadow"
+  },
+  "screenshots": [
+    "glass-home-desktop.png",
+    "glass-results-desktop.png",
+    "glass-home-mobile.png",
+    "glass-results-mobile.png",
+    "glass-injection-mobile.png"
+  ],
+  "resultsProvenance": "Browser-only replay of the preserved live production response in evidence/snipduck-browser.json. App/API retrieval remains real."
+}
