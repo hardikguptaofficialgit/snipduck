@@ -142,7 +142,7 @@ printf '%s\n' \
 
 ```text
 Next.js UI ── HTTP route handlers ─┐
-                                ├─ lib/search.ts ── Bing HTML → DuckDuckGo lite fallback
+                                ├─ lib/search.ts ── Brave HTML → Bing HTML → DuckDuckGo lite
 stdio MCP ──────────────────────┘        │
                                         ├─ lib/http.ts       bounded public page fetch
                                         ├─ lib/injection.ts  strip & report suspicious blocks
@@ -151,7 +151,7 @@ stdio MCP ──────────────────────┘ 
                                         └─ lib/verify.ts     lexical verdict + deciding quote
 ```
 
-- Search parses Bing result blocks and direct/encoded links, with a DuckDuckGo lite fallback when Bing fails, returns no parseable results, or returns unrelated results. A multiword query needs up to two distinct content-word matches in result titles/snippets; a single generic term cannot stop fallback for a longer query. Browser user agent, no DOM parser dependency. Fetch up to four pages concurrently, then rank all their passages together.
+- Search tries **Brave HTML → Bing HTML → DuckDuckGo lite**. Brave uses `https://search.brave.com/search?q=...&source=web`; balanced-element parsing extracts external result links, nested titles, and full snippets without depending on generated CSS class suffixes. Bing retains direct/encoded link support. Each provider falls through on HTTP errors, no parseable results, or unrelated results, retaining warnings. Brave provider navigation and opaque `/go/v1/` links are skipped rather than guessed from display breadcrumbs. A multiword query needs up to two distinct content-word matches in result titles/snippets; a single generic term cannot stop fallback for a longer query. Browser user agent, no DOM parser dependency. Fetch up to four pages concurrently, then rank all their passages together.
 - Page requests have a total ten-second deadline including DNS and redirects, four-redirect limit, a 2 MB response limit, and supported text content-type checks. Every redirect revalidates the destination. HTTP(S), standard ports, no URL credentials. Private, link-local, reserved, and loopback destinations are blocked (apart from the exact local demo fixture). Without proxy variables, all DNS addresses are checked and a validated address is pinned at connection time to prevent rebinding; dedicated direct agents prevent implicit proxying. With proxy variables, hostname validation still blocks localhost (including trailing-dot forms), `.localhost`, `.local`, and private/reserved IP literals before global fetch; every redirect is manually revalidated. The proxy resolves public hostnames instead of checking this environment’s synthetic reserved DNS addresses. **Production proxy deployments must enforce public-destination DNS/IP policy at the trusted egress proxy**, including redirects and DNS rebinding. Hostname validation alone cannot detect a public name resolving to a private address at the proxy.
 - Extraction removes scripts, styles, navigation, footers, forms, and page furniture; prefers main/article content; preserves headings and table rows. Publication dates are optional and are never invented.
 - Filtering detects inline hidden styles, matching inline foreground/background colors, hidden CSS classes, `hidden`/`inert`, `aria-hidden`, comments, and common instruction patterns. Report examples are untrusted data. This is a bounded heuristic, not a complete CSS renderer or a guarantee against prompt injection; downloaded external CSS, JS-rendered pages, encodings, and novel attacks can defeat it. Filters can also remove benign instructions.
@@ -162,7 +162,7 @@ HTML search providers can change markup, rate-limit, or serve bot challenges. Th
 
 ## Validation
 
-- `npm test`: 62 deterministic Node tests covering relevance, freshness, budgets (including 150 budget boundaries), exact excerpts, deduplication, hidden content, instruction filtering, metadata/table extraction, claim verdicts and conflicts, search parsing and fallback, partial source failures, URL/IP restrictions, route behavior, a real stdio MCP subprocess, uppercase/lowercase proxy selection, proxy fetch without local DNS, blocked destinations and redirects, response limits/deadlines, and strict DNS rejection/pinning without a proxy.
+- `npm test`: 71 deterministic Node tests covering relevance, freshness, budgets (including 150 budget boundaries), exact excerpts, deduplication, hidden content, instruction filtering, metadata/table extraction, claim verdicts and conflicts, search parsing and fallback (including a saved Brave HTML snippet, direct-link variants, nested descriptions, unsafe/navigation links, deduplication, result limits, provider order, overlap rejection, and HTTP failures), partial source failures, URL/IP restrictions, route behavior, a real stdio MCP subprocess, uppercase/lowercase proxy selection, proxy fetch without local DNS, blocked destinations and redirects, response limits/deadlines, and strict DNS rejection/pinning without a proxy.
 - `npm run typecheck`: strict TypeScript checking.
 - `npm run build`: production compilation and route generation, including all three APIs and the poisoned demo.
 - Local production browser checks: desktop/mobile layout, no forbidden CSS effects, safety extraction, supported claim verdict, query suggestions, and retrieval error presentation.
@@ -174,6 +174,8 @@ The actual final response summary, request bodies, response dates, sources, warn
 - At **16:31:24 UTC**, real `GET /api/search?q=How+do+urban+trees+cool+cities&budget=800` returned **HTTP 200**, **16 passages from 2 public sources**, `usedTokens: 800`, `savedTokens: 35286`. Sources were Trees for Cities and World Resources Institute. Warnings retained a rejected USDA PDF and unreadable Conversation page.
 - A real `POST /api/verify` with `{"claim":"Trees cool cities by providing shade.","url":"https://www.treesforcities.org/resources/how-urban-trees-turn-down-the-heat"}` returned **HTTP 200**, `verdict: "supported"`, `confidence: 1`, `method: "deterministic-lexical"`, and a live deciding quote about shade, transpiration, and hard surfaces. Its evidence contains **19 passages**, `usedTokens: 1115`, `savedTokens: 1130` within the 1,600-token budget. This used the public page, not the demo fixture.
 - Provider access remains intermittent: an initial search returned no results before a retry succeeded. Bing sometimes rewrote the question into dictionary results; parsing itself worked, so discovery now falls back on insufficient query overlap. DuckDuckGo lite produced relevant live links; a separate Brave probe returned HTTP 429. Final no-URL verification attempts for two claims returned `unsupported` with no quotes and explicit Bing/DuckDuckGo warnings. These failures are retained in the evidence file; they are not presented as successful claim checks.
+
+Provider update on **2026-12-29**: added Brave before the existing Bing/DuckDuckGo chain. All **71 tests**, strict typecheck, and production build pass. Live Brave probes in this workspace returned HTTP 200 with opaque `/go/v1/` result links and HTTP 429 with the app user agent; these responses still fall through with warnings. The saved fixture preserves two captured opaque-link cards; tests substitute explicit external URLs separately to exercise direct-link responses. This change does **not** establish successful live retrieval from Vercel.
 
 ## Produck trace log
 
@@ -187,6 +189,7 @@ The actual final response summary, request bodies, response dates, sources, warn
 | Live retrieval repair, 2026-12-29 | Added proxy-aware global fetch with hostname and redirect validation, bounded streaming, and explicit proxy dispatch. Kept strict DNS validation/pinning with dedicated direct agents when proxy variables are absent. Added 9 regression tests, bringing the suite from 53 to 62 passing tests. |
 | Provider adaptation | Live Bing HTML parsed but sometimes returned unrelated dictionary results. Added query-overlap checks to trigger DuckDuckGo lite fallback. DuckDuckGo returned urban-tree sources; Brave probe returned HTTP 429. |
 | Production HTTP evidence | Final real search GET: HTTP 200, 16 quotes, 2 sources, 800/800 tokens. Public-URL verify POST: HTTP 200, supported, deciding quote, 19 passages, 1115/1600 tokens. No-URL verification provider failures also recorded. See [actual JSON summary](./evidence/live-verification.json). |
+| Brave provider repair, 2026-12-29 | Added Brave HTML first, followed by Bing and DuckDuckGo lite, with the shared query-overlap quality check and retained failure warnings. Saved two captured Brave result cards in `tests/fixtures/brave-search.html`; added 9 parser/discovery regressions (71 total). Tests, typecheck, and production build pass. Live probes showed opaque redirect links/429; direct-link variants are tested explicitly, and Vercel retrieval remains unverified. |
 
 ## Files
 
@@ -194,7 +197,7 @@ The actual final response summary, request bodies, response dates, sources, warn
 - `components/`: interactive playground and inline clay duck SVG.
 - `lib/`: search, extraction, ranking, injection defense, verification, networking, validation, types, and shared demo fixture.
 - `mcp/server.mjs`: standalone stdio MCP server.
-- `tests/`: Node core, HTTP security/proxy, and API/MCP integration suites.
+- `tests/`: Node core, HTTP security/proxy, and API/MCP integration suites; `fixtures/brave-search.html` contains captured Brave result markup.
 - `evidence/live-verification.json`: actual production HTTP verification summary, including unsuccessful search-based claim checks.
 - `public/icon.svg`: local favicon.
 - Project setup: `package.json`, lockfile, TypeScript/Next.js configuration, `.gitignore`, this README, and MIT `LICENSE`.

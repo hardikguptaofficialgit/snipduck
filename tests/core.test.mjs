@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { stripInjections } from '../lib/injection.ts';
 import { extractPage, publishedDate, freshness } from '../lib/extract.ts';
@@ -11,6 +12,68 @@ import { validateSourceUrl } from '../lib/api.ts';
 import { DEMO_HTML } from '../lib/demo.ts';
 const source=(text,extra={})=>({title:'Research notes',url:'https://example.com/research',text,publishedAt:null,freshness:'unknown',injectionFlags:[],fullTokens:tokens(text)+200,...extra});
 const pack=(text,query='urban trees cool streets')=>packEvidence(query,800,[source(text)]);
+const braveFixture=readFileSync(new URL('./fixtures/brave-search.html',import.meta.url),'utf8');
+// Exercise direct-link responses with the captured card markup; never infer URLs from display breadcrumbs.
+const braveDirect=braveFixture.replace(/href="\/go\/v1\/[^\"]+"/g,(()=>{
+ let index=0;return ()=>`href="https://example.com/research-${++index}?a=1&amp;b=2#section"`;
+})());
+const braveCard=(title,snippet='',href='https://example.com/trees')=>`<div class="snippet" data-type="web"><a class="result-header" href="${href}"><div class="title">${title}</div></a><div class="snippet-description">${snippet}</div></div>`;
+
+test('Brave captured nested markup parses direct result titles, URLs and full snippets',()=>{
+ const hits=parseSearchResults(braveDirect,'brave');
+ assert.equal(hits.length,2);assert.equal(hits[0].url,'https://example.com/research-1?a=1&b=2');
+ assert.match(hits[0].title,/Cooling efficacy of trees across cities/);
+ assert.match(hits[0].title,/Communications Earth & Environment$/);
+ assert.doesNotMatch(hits[0].title,/https:|nature.com/);
+ assert.match(hits[0].snippet,/December 10, 2024/);
+ assert.match(hits[0].snippet,/Urban trees can lower pedestrian-level air temperature by up to 12 degrees centigrade/);
+ assert.match(hits[0].snippet,/and the cooling efficacy depends on background/);
+ assert.match(hits[1].title,/Urban Trees and Cooling/);
+});
+test('Brave captured opaque redirects are unavailable rather than guessed from breadcrumbs',()=>{
+ assert.deepEqual(parseSearchResults(braveFixture,'brave'),[]);
+});
+test('Brave parser handles class ordering, quotes, nested snippets and missing descriptions',()=>{
+ const html=`<div data-type='web' class='other snippet hash'><a href='//example.com/one'><div class='hash search-snippet-title'>Trees &amp; <em>cities</em></div></a><div class='hash generic-snippet'><div>Shade <strong>cools</strong> cities.</div>More text.</div></div>`;
+ assert.deepEqual(parseSearchResults(html+braveCard('Second','','https://example.com/two'),'brave'),[
+  {url:'https://example.com/one',title:'Trees & cities',snippet:'Shade cools cities. More text.'},
+  {url:'https://example.com/two',title:'Second',snippet:''}
+ ]);
+});
+test('Brave parser rejects navigation, nonweb cards, scripts, empty titles and unsafe URLs',()=>{
+ const bad=['/search?q=trees','https://search.brave.com/about','https://search.brave.com./about','javascript:alert(1)','https://u:p@example.com','mailto:a@example.com'];
+ const html=bad.map(url=>braveCard('Trees','',url)).join('')+braveCard('')+
+  braveCard('Trees').replace('data-type="web"','data-type="videos"')+
+  `<script>${braveCard('Trees')}</script><style>${braveCard('Trees')}</style><!-- ${braveCard('Trees')} -->`;
+ assert.deepEqual(parseSearchResults(html,'brave'),[]);
+});
+test('Brave parser deduplicates fragment variants and limits results to six',()=>{
+ const html=braveCard('Trees','','https://example.com/0#one')+Array.from({length:8},(_,i)=>braveCard('Trees','',`https://example.com/${i}#two`)).join('');
+ const hits=parseSearchResults(html,'brave');assert.equal(hits.length,6);assert.equal(hits[0].url,'https://example.com/0');
+});
+test('Brave runs first with encoded query and shared snippet overlap check',async()=>{
+ const calls=[];const result=await discover('urban trees & cooling',async url=>{calls.push(url);return {url,html:braveDirect};});
+ assert.deepEqual(calls,['https://search.brave.com/search?q=urban%20trees%20%26%20cooling&source=web']);
+ assert.equal(result.hits.length,2);assert.deepEqual(result.warnings,[]);
+});
+test('unrelated Brave results fall back to Bing with the quality warning',async()=>{
+ const calls=[];const result=await discover('trees cool cities shade',async url=>{
+  calls.push(url);return {url,html:url.includes('brave.com')?braveCard('Trees','Common trees in gardens.'):'<li class="b_algo"><h2><a href="https://example.com/shade">Trees cool cities</a></h2><p>Shade helps.</p></li>'};
+ });
+ assert.equal(calls.length,2);assert.ok(calls[1].includes('bing.com'));assert.equal(result.hits[0].url,'https://example.com/shade');
+ assert.match(result.warnings[0],/brave.*matching query terms/);
+});
+test('Brave HTTP failure falls back to Bing and retains its warning',async()=>{
+ const result=await discover('trees',async url=>{
+  if(url.includes('brave.com')) throw new Error('HTTP 403');
+  return {url,html:'<li class="b_algo"><h2><a href="https://example.com/trees">Trees</a></h2></li>'};
+ });
+ assert.equal(result.hits.length,1);assert.deepEqual(result.warnings,['brave: HTTP 403']);
+});
+test('all three provider HTTP failures are retained in order',async()=>{
+ const result=await discover('trees',async()=>{throw new Error('HTTP 403');});
+ assert.deepEqual(result,{hits:[],warnings:['brave: HTTP 403','bing: HTTP 403','duckduckgo: HTTP 403']});
+});
 
 test('ranking selects relevant passages across sources',()=>{
  const result=rankPassages('urban trees cooling',[source('A recipe for soup.'),source('Urban trees provide cooling through shade.',{url:'https://example.com/trees'})]);
@@ -124,14 +187,14 @@ test('local demo fetch returns safe, budgeted evidence with injection flags',asy
 });
 
 
-test('Bing failure falls back to DuckDuckGo and preserves the reason',async()=>{
+test('Brave and Bing failure falls back to DuckDuckGo and preserves the reason',async()=>{
  const calls=[];
- const found=await discover('urban trees',async url=>{calls.push(url);if(url.includes('bing.com'))throw new Error('HTTP 429');return {url,html:'<a class="result-link" href="https://example.com/trees">Trees</a>'};});
- assert.equal(calls.length,2);assert.ok(calls[0].includes('bing.com'));assert.ok(calls[1].includes('duckduckgo.com'));assert.equal(found.hits.length,1);assert.match(found.warnings[0],/HTTP 429/);
+ const found=await discover('urban trees',async url=>{calls.push(url);if(!url.includes('duckduckgo.com'))throw new Error('HTTP 429');return {url,html:'<a class="result-link" href="https://example.com/trees">Trees</a>'};});
+ assert.equal(calls.length,3);assert.ok(calls[0].includes('search.brave.com'));assert.ok(calls[1].includes('bing.com'));assert.ok(calls[2].includes('duckduckgo.com'));assert.equal(found.hits.length,1);assert.match(found.warnings[0],/HTTP 429/);
 });
 test('unparseable Bing challenge falls back; total provider failure remains explicit',async()=>{
  let calls=0;const result=await discover('trees',async url=>{calls++;return {url,html:'<html>Please complete this challenge</html>'};});
- assert.equal(calls,2);assert.equal(result.hits.length,0);assert.equal(result.warnings.length,2);
+ assert.equal(calls,3);assert.equal(result.hits.length,0);assert.equal(result.warnings.length,3);
 });
 test('one failed source leaves other sources usable and keeps the budget',async()=>{
  const result=await search('urban trees',40,{
@@ -152,10 +215,10 @@ test('nested article does not truncate later main content',()=>{
 
 test('unrelated Bing results fall back to relevant DuckDuckGo results',async()=>{
  const result=await discover('How do urban trees cool cities',async url=>({url,html:url.includes('bing.com')?'<li class="b_algo"><h2><a href="https://example.com/dictionary">DO dictionary definition</a></h2><p>What does do mean?</p></li>':'<a class="result-link" href="https://example.com/trees">How urban trees cool cities</a>'}));
- assert.equal(result.hits[0].url,'https://example.com/trees');assert.match(result.warnings[0],/bing.*matching query terms/);
+ assert.equal(result.hits[0].url,'https://example.com/trees');assert.match(result.warnings[1],/bing.*matching query terms/);
 });
 
 test('one generic query term does not prevent fallback for a multiword claim',async()=>{
  const result=await discover('Trees cool cities by providing shade.',async url=>({url,html:url.includes('bing.com')?'<li class="b_algo"><h2><a href="https://example.com/types">Types of trees</a></h2><p>Common trees in gardens.</p></li>':'<a class="result-link" href="https://example.com/cooling">Trees cool cities with shade</a>'}));
- assert.equal(result.hits[0].url,'https://example.com/cooling');assert.equal(result.warnings.length,1);
+ assert.equal(result.hits[0].url,'https://example.com/cooling');assert.equal(result.warnings.length,2);
 });

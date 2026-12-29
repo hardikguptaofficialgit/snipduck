@@ -5,19 +5,57 @@ import { packEvidence } from './rank.ts';
 import { DEMO_HTML, isDemoUrl } from './demo.ts';
 import type { EvidencePack, Source } from './types.ts';
 export type SearchHit = {title:string;url:string;snippet:string};
-function unwrapLink(href: string, provider: 'bing'|'duckduckgo'): string | null {
+type SearchProvider = 'brave'|'bing'|'duckduckgo';
+function unwrapLink(href: string, provider: SearchProvider): string | null {
   try {
-    let url=new URL(href,provider==='bing' ? 'https://www.bing.com' : 'https://lite.duckduckgo.com');
+    let url=new URL(href,provider==='bing' ? 'https://www.bing.com' : provider==='brave' ? 'https://search.brave.com' : 'https://lite.duckduckgo.com');
     if(provider==='duckduckgo' && url.searchParams.has('uddg')) url=new URL(url.searchParams.get('uddg')!);
     if(provider==='bing' && url.pathname.startsWith('/ck/') && url.searchParams.has('u')) {
       const encoded=url.searchParams.get('u')!; url=new URL(encoded.startsWith('a1') ? Buffer.from(encoded.slice(2),'base64url').toString() : encoded);
     }
-    if(!['http:','https:'].includes(url.protocol) || url.username || url.password || /(^|\.)(?:bing\.com|duckduckgo\.com|microsoft\.com)$/.test(url.hostname)) return null;
+    if(!['http:','https:'].includes(url.protocol) || url.username || url.password || /(^|\.)(?:bing\.com|duckduckgo\.com|microsoft\.com|brave\.com)\.?$/.test(url.hostname)) return null;
     url.hash='';
     return url.href;
   } catch {return null;}
 }
-export function parseSearchResults(html: string, provider: 'bing'|'duckduckgo'): SearchHit[] {
+// Match balanced elements: Brave nests divs inside both result cards and descriptions.
+function elements(html: string, select: (tag:string, attrs:string)=>boolean): {attrs:string;html:string}[] {
+  const found: {attrs:string;html:string}[]=[];
+  const stack: {tag:string;attrs:string;start:number;selected:boolean}[]=[];
+  for(const token of html.matchAll(/<!--[\s\S]*?-->|<\/?([a-z][\w:-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)) {
+    if(!token[1]) continue;
+    const tag=token[1].toLowerCase();
+    if(token[0].startsWith('</')) {
+      const index=stack.findLastIndex(node=>node.tag===tag);
+      if(index<0) continue;
+      const node=stack[index];stack.length=index;
+      if(node.selected) found.push({attrs:node.attrs,html:html.slice(node.start,token.index)});
+    } else if(!/^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag) && !token[0].endsWith('/>')) {
+      stack.push({tag,attrs:token[2],start:token.index+token[0].length,selected:select(tag,token[2])});
+    }
+  }
+  return found;
+}
+function hasClass(attrs:string, name:string): boolean {return (attribute(attrs,'class') ?? '').split(/\s+/).includes(name);}
+function parseBrave(html:string): SearchHit[] {
+  // Ignore serialized application data, scripts, styles and comments, including fake cards in them.
+  html=html.replace(/<!--([\s\S]*?)-->|<(script|style)\b[^>]*>[\s\S]*?<\/\2\s*>/gi,'');
+  const hits: SearchHit[]=[];
+  for(const card of elements(html,(_,attrs)=>hasClass(attrs,'snippet') && (attribute(attrs,'data-type') ?? 'web')==='web')) {
+    for(const link of elements(card.html,(tag)=>tag==='a')) {
+      const title=elements(link.html,(_,attrs)=>hasClass(attrs,'title') || hasClass(attrs,'search-snippet-title'))[0];
+      if(!title && !hasClass(link.attrs,'result-header')) continue;
+      const href=attribute(link.attrs,'href');const url=href && unwrapLink(href,'brave');
+      const text=plainText(title?.html ?? link.html);
+      if(!url || !text) continue;
+      const description=elements(card.html,(_,attrs)=>hasClass(attrs,'generic-snippet') || hasClass(attrs,'snippet-description'))[0];
+      hits.push({url,title:text,snippet:plainText(description?.html ?? '')});
+      break;
+    }
+  }
+  return hits;
+}
+export function parseSearchResults(html: string, provider: SearchProvider): SearchHit[] {
   const results: SearchHit[]=[];
   if(provider==='bing') {
     for(const block of html.matchAll(/<li\b[^>]*class\s*=\s*["'][^"']*\bb_algo\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
@@ -26,6 +64,8 @@ export function parseSearchResults(html: string, provider: 'bing'|'duckduckgo'):
       const href=a && attribute(a[1],'href'); const url=href && unwrapLink(href,provider);
       if(url && a) results.push({url,title:plainText(a[2]),snippet:plainText(block[1].match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? '')});
     }
+  } else if(provider==='brave') {
+    results.push(...parseBrave(html));
   } else {
     for(const a of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
       if(!/\b(?:result-link|result__a)\b/.test(attribute(a[1],'class') ?? '')) continue;
@@ -37,9 +77,9 @@ export function parseSearchResults(html: string, provider: 'bing'|'duckduckgo'):
 }
 export async function discover(query: string, load: typeof fetchHtml = fetchHtml): Promise<{hits:SearchHit[];warnings:string[]}> {
   const warnings: string[]=[];
-  for(const provider of ['bing','duckduckgo'] as const) {
+  for(const provider of ['brave','bing','duckduckgo'] as const) {
     try {
-      const endpoint=provider==='bing' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&count=6` : `https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(query)}`;
+      const endpoint=provider==='brave' ? `https://search.brave.com/search?q=${encodeURIComponent(query)}&source=web` : provider==='bing' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&count=6` : `https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(query)}`;
       const {html}=await load(endpoint);
       const queryTerms=[...new Set(keywords(query))];
       const hits=parseSearchResults(html,provider).filter(hit=>{
