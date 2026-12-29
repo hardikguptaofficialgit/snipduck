@@ -1,16 +1,16 @@
 import { fetchHtml } from './http.ts';
-import { attribute, plainText, keywords } from './text.ts';
+import { attribute, plainText, keywords, decodeHtml } from './text.ts';
 import { extractPage } from './extract.ts';
 import { packEvidence } from './rank.ts';
 import { DEMO_HTML, isDemoUrl } from './demo.ts';
 import type { EvidencePack, Source } from './types.ts';
 export type SearchHit = {title:string;url:string;snippet:string};
-type SearchProvider = 'brave'|'bing'|'duckduckgo';
+type SearchProvider = 'bing-rss'|'brave'|'bing'|'duckduckgo';
 function unwrapLink(href: string, provider: SearchProvider): string | null {
   try {
-    let url=new URL(href,provider==='bing' ? 'https://www.bing.com' : provider==='brave' ? 'https://search.brave.com' : 'https://lite.duckduckgo.com');
+    let url=new URL(href,provider.startsWith('bing') ? 'https://www.bing.com' : provider==='brave' ? 'https://search.brave.com' : 'https://lite.duckduckgo.com');
     if(provider==='duckduckgo' && url.searchParams.has('uddg')) url=new URL(url.searchParams.get('uddg')!);
-    if(provider==='bing' && url.pathname.startsWith('/ck/') && url.searchParams.has('u')) {
+    if(provider.startsWith('bing') && url.pathname.startsWith('/ck/') && url.searchParams.has('u')) {
       const encoded=url.searchParams.get('u')!; url=new URL(encoded.startsWith('a1') ? Buffer.from(encoded.slice(2),'base64url').toString() : encoded);
     }
     if(!['http:','https:'].includes(url.protocol) || url.username || url.password || /(^|\.)(?:bing\.com|duckduckgo\.com|microsoft\.com|brave\.com)\.?$/.test(url.hostname)) return null;
@@ -55,9 +55,48 @@ function parseBrave(html:string): SearchHit[] {
   }
   return hits;
 }
+// Small RSS reader: tokenize CDATA/comments before tags so their contents cannot
+// create fake items or close fields. No DTDs or external entity expansion.
+function parseBingRss(xml:string): SearchHit[] {
+  if(/<!DOCTYPE\b|<!ENTITY\b/i.test(xml)) return [];
+  const hits: SearchHit[]=[];
+  const stack: string[]=[];
+  let item: Record<string,string> | null=null;
+  const append=(text:string)=>{
+    if(item && stack.length>=4 && ['title','link','description'].includes(stack[3])) item[stack[3]]=(item[stack[3]] ?? '')+text;
+  };
+  for(const token of xml.matchAll(/<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<(?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+/g)) {
+    const value=token[0];
+    if(value.startsWith('<!--') || value.startsWith('<?')) continue;
+    if(value.startsWith('<![CDATA[')) {append(value.slice(9,-3));continue;}
+    if(!value.startsWith('<')) {append(decodeHtml(value));continue;}
+    const tag=value.match(/^<(\/)?([a-z_][\w:.-]*)(?:\s[\s\S]*?)?\s*\/?>$/i);
+    if(!tag) return [];
+    const name=tag[2];
+    // Preserve word boundaries in the occasional nested XML markup as well.
+    if(stack.length>=4) append(' ');
+    if(tag[1]) {
+      if(stack.pop()!==name) return [];
+      if(name==='item' && stack.join('/')==='rss/channel' && item) {
+        const title=plainText(item.title ?? '');
+        // Link content is XML text, not HTML: decode once, preserving URL data.
+        const url=item.link?.trim() && unwrapLink(item.link.trim(),'bing-rss');
+        if(title && url) hits.push({title,url,snippet:plainText(item.description ?? '')});
+        item=null;
+      }
+    } else {
+      stack.push(name);
+      if(stack.join('/')==='rss/channel/item') item={};
+      if(value.endsWith('/>')) stack.pop();
+    }
+  }
+  return stack.length ? [] : hits;
+}
 export function parseSearchResults(html: string, provider: SearchProvider): SearchHit[] {
   const results: SearchHit[]=[];
-  if(provider==='bing') {
+  if(provider==='bing-rss') {
+    results.push(...parseBingRss(html));
+  } else if(provider==='bing') {
     for(const block of html.matchAll(/<li\b[^>]*class\s*=\s*["'][^"']*\bb_algo\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
       const h2=block[1].match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i)?.[1] ?? '';
       const a=h2.match(/<a\b([^>]*)>([\s\S]*?)<\/a>/i);
@@ -77,9 +116,9 @@ export function parseSearchResults(html: string, provider: SearchProvider): Sear
 }
 export async function discover(query: string, load: typeof fetchHtml = fetchHtml): Promise<{hits:SearchHit[];warnings:string[]}> {
   const warnings: string[]=[];
-  for(const provider of ['brave','bing','duckduckgo'] as const) {
+  for(const provider of ['bing-rss','brave','bing','duckduckgo'] as const) {
     try {
-      const endpoint=provider==='brave' ? `https://search.brave.com/search?q=${encodeURIComponent(query)}&source=web` : provider==='bing' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&count=6` : `https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(query)}`;
+      const endpoint=provider==='bing-rss' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&format=rss` : provider==='brave' ? `https://search.brave.com/search?q=${encodeURIComponent(query)}&source=web` : provider==='bing' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&count=6` : `https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(query)}`;
       const {html}=await load(endpoint);
       const queryTerms=[...new Set(keywords(query))];
       const hits=parseSearchResults(html,provider).filter(hit=>{

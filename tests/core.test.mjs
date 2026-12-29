@@ -51,28 +51,28 @@ test('Brave parser deduplicates fragment variants and limits results to six',()=
  const html=braveCard('Trees','','https://example.com/0#one')+Array.from({length:8},(_,i)=>braveCard('Trees','',`https://example.com/${i}#two`)).join('');
  const hits=parseSearchResults(html,'brave');assert.equal(hits.length,6);assert.equal(hits[0].url,'https://example.com/0');
 });
-test('Brave runs first with encoded query and shared snippet overlap check',async()=>{
- const calls=[];const result=await discover('urban trees & cooling',async url=>{calls.push(url);return {url,html:braveDirect};});
- assert.deepEqual(calls,['https://search.brave.com/search?q=urban%20trees%20%26%20cooling&source=web']);
- assert.equal(result.hits.length,2);assert.deepEqual(result.warnings,[]);
+test('Brave follows empty RSS with encoded query and shared snippet overlap check',async()=>{
+ const calls=[];const result=await discover('urban trees & cooling',async url=>{calls.push(url);return {url,html:url.includes('format=rss')?'<rss><channel /></rss>':braveDirect};});
+ assert.deepEqual(calls,['https://www.bing.com/search?q=urban%20trees%20%26%20cooling&format=rss','https://search.brave.com/search?q=urban%20trees%20%26%20cooling&source=web']);
+ assert.equal(result.hits.length,2);assert.match(result.warnings[0],/bing-rss.*matching query terms/);
 });
 test('unrelated Brave results fall back to Bing with the quality warning',async()=>{
  const calls=[];const result=await discover('trees cool cities shade',async url=>{
   calls.push(url);return {url,html:url.includes('brave.com')?braveCard('Trees','Common trees in gardens.'):'<li class="b_algo"><h2><a href="https://example.com/shade">Trees cool cities</a></h2><p>Shade helps.</p></li>'};
  });
- assert.equal(calls.length,2);assert.ok(calls[1].includes('bing.com'));assert.equal(result.hits[0].url,'https://example.com/shade');
- assert.match(result.warnings[0],/brave.*matching query terms/);
+ assert.equal(calls.length,3);assert.ok(calls[2].includes('bing.com'));assert.equal(result.hits[0].url,'https://example.com/shade');
+ assert.match(result.warnings[1],/brave.*matching query terms/);
 });
 test('Brave HTTP failure falls back to Bing and retains its warning',async()=>{
  const result=await discover('trees',async url=>{
-  if(url.includes('brave.com')) throw new Error('HTTP 403');
+  if(url.includes('format=rss') || url.includes('brave.com')) throw new Error('HTTP 403');
   return {url,html:'<li class="b_algo"><h2><a href="https://example.com/trees">Trees</a></h2></li>'};
  });
- assert.equal(result.hits.length,1);assert.deepEqual(result.warnings,['brave: HTTP 403']);
+ assert.equal(result.hits.length,1);assert.deepEqual(result.warnings,['bing-rss: HTTP 403','brave: HTTP 403']);
 });
-test('all three provider HTTP failures are retained in order',async()=>{
+test('all four provider HTTP failures are retained in order',async()=>{
  const result=await discover('trees',async()=>{throw new Error('HTTP 403');});
- assert.deepEqual(result,{hits:[],warnings:['brave: HTTP 403','bing: HTTP 403','duckduckgo: HTTP 403']});
+ assert.deepEqual(result,{hits:[],warnings:['bing-rss: HTTP 403','brave: HTTP 403','bing: HTTP 403','duckduckgo: HTTP 403']});
 });
 
 test('ranking selects relevant passages across sources',()=>{
@@ -187,14 +187,14 @@ test('local demo fetch returns safe, budgeted evidence with injection flags',asy
 });
 
 
-test('Brave and Bing failure falls back to DuckDuckGo and preserves the reason',async()=>{
+test('RSS, Brave and Bing HTML failure falls back to DuckDuckGo and preserves the reason',async()=>{
  const calls=[];
  const found=await discover('urban trees',async url=>{calls.push(url);if(!url.includes('duckduckgo.com'))throw new Error('HTTP 429');return {url,html:'<a class="result-link" href="https://example.com/trees">Trees</a>'};});
- assert.equal(calls.length,3);assert.ok(calls[0].includes('search.brave.com'));assert.ok(calls[1].includes('bing.com'));assert.ok(calls[2].includes('duckduckgo.com'));assert.equal(found.hits.length,1);assert.match(found.warnings[0],/HTTP 429/);
+ assert.equal(calls.length,4);assert.ok(calls[0].includes('format=rss'));assert.ok(calls[1].includes('search.brave.com'));assert.ok(calls[2].includes('bing.com'));assert.ok(calls[3].includes('duckduckgo.com'));assert.equal(found.warnings.length,3);assert.equal(found.hits.length,1);assert.match(found.warnings[0],/HTTP 429/);
 });
 test('unparseable Bing challenge falls back; total provider failure remains explicit',async()=>{
  let calls=0;const result=await discover('trees',async url=>{calls++;return {url,html:'<html>Please complete this challenge</html>'};});
- assert.equal(calls,3);assert.equal(result.hits.length,0);assert.equal(result.warnings.length,3);
+ assert.equal(calls,4);assert.equal(result.hits.length,0);assert.equal(result.warnings.length,4);
 });
 test('one failed source leaves other sources usable and keeps the budget',async()=>{
  const result=await search('urban trees',40,{
@@ -215,10 +215,10 @@ test('nested article does not truncate later main content',()=>{
 
 test('unrelated Bing results fall back to relevant DuckDuckGo results',async()=>{
  const result=await discover('How do urban trees cool cities',async url=>({url,html:url.includes('bing.com')?'<li class="b_algo"><h2><a href="https://example.com/dictionary">DO dictionary definition</a></h2><p>What does do mean?</p></li>':'<a class="result-link" href="https://example.com/trees">How urban trees cool cities</a>'}));
- assert.equal(result.hits[0].url,'https://example.com/trees');assert.match(result.warnings[1],/bing.*matching query terms/);
+ assert.equal(result.hits[0].url,'https://example.com/trees');assert.match(result.warnings[2],/bing:.*matching query terms/);
 });
 
 test('one generic query term does not prevent fallback for a multiword claim',async()=>{
  const result=await discover('Trees cool cities by providing shade.',async url=>({url,html:url.includes('bing.com')?'<li class="b_algo"><h2><a href="https://example.com/types">Types of trees</a></h2><p>Common trees in gardens.</p></li>':'<a class="result-link" href="https://example.com/cooling">Trees cool cities with shade</a>'}));
- assert.equal(result.hits[0].url,'https://example.com/cooling');assert.equal(result.warnings.length,2);
+ assert.equal(result.hits[0].url,'https://example.com/cooling');assert.equal(result.warnings.length,3);
 });

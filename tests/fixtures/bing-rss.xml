@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic Bing RSS structure; deliberately includes XML/HTML edge cases. -->
+<rss version="2.0"><channel>
+  <title>Bing: urban trees cooling</title>
+  <link>https://www.bing.com/search?q=urban+trees+cooling</link>
+  <description>Channel metadata is not a result.</description>
+  <!-- <item><title>Fake result</title><link>https://example.com/fake</link></item> -->
+  <item>
+    <title>Urban trees &amp; cooling &#8212; cities &#x1F333;</title>
+    <link>https://example.com/trees?a=1&amp;b=2#section</link>
+    <description>&lt;b&gt;Shade&lt;/b&gt; &amp; transpiration cool cities. &quot;Trees&quot; &apos;help&apos;.</description>
+  </item>
+  <item>
+    <title><![CDATA[Urban trees <b>cool cities</b> & shade]]></title>
+    <link><![CDATA[https://example.org/cooling?a=1&b=2#results]]></link>
+    <description><![CDATA[<p>Urban trees provide <strong>cooling</strong>.</p> Literal </item> and <item> cannot create results.]]></description>
+  </item>
+  <item>
+    <title>Urban <![CDATA[trees]]> &amp; <![CDATA[cooling]]></title>
+    <link>https://example.net/mixed?literal=&amp;amp;</link>
+    <description><![CDATA[Shade &amp; cooling]]> &#x2014; in cities.</description>
+  </item>
+</channel></rss>
