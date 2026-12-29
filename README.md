@@ -277,7 +277,7 @@ Keyless API provider repair on **2026-12-29**: after the reported Vercel failure
 - `mcp/server.mjs`: standalone stdio MCP server.
 - `tests/`: Node core, HTTP security/proxy, and API/MCP integration suites; `fixtures/brave-search.html` contains captured Brave result markup; `fixtures/bing-rss.xml` contains synthetic RSS parsing edge cases; `fixtures/wikipedia-search.json` and `fixtures/hn-algolia-search.json` contain synthetic API responses.
 - `evidence/live-verification.json`: actual production HTTP verification summary, including unsuccessful search-based claim checks.
-- `public/bg.webp`: supplied clay/glass background artwork. `public/logo.webp`: local duck image and favicon; `public/icon.svg`: preserved original icon.
+- `public/bg.webp`: retained unused artwork; no page requests it. `public/logo.webp`: local duck image and favicon; `public/icon.svg`: preserved original icon.
 - Project setup: `package.json`, lockfile, TypeScript/Next.js configuration, `.gitignore`, this README, and MIT `LICENSE`.
 
 No git commit was created.
@@ -315,3 +315,16 @@ Browser reproduction: run the production server on port 3002, then `PLAYWRIGHT_M
 Current screenshots: [landing desktop](./evidence/discovery-home-desktop.png), [landing mobile](./evidence/discovery-home-mobile.png), [results desktop](./evidence/discovery-results-desktop.png), [results mobile](./evidence/discovery-results-mobile.png). Additional tool-page screenshots and interaction evidence use the `discovery-` prefix. See [browser report](./evidence/discovery-browser.json) and [validation report](./evidence/discovery-validation.json) for final counts and PWA diagnostics.
 
 Final production browser result: **67 checks pass**, **zero page errors**, **14 screenshots**, and **zero Chromium PWA installability errors**. Offline navigation passes with worker network emulation. All six named non-landing routes—including direct result URLs—make **zero `/bg.webp` requests** and use plain warm cream. Final validation: **143/143 tests**, strict typecheck and production build green.
+
+
+## Snow background trace · 2026-12-29
+
+This change supersedes the artwork behavior described in earlier traces. Removed the `/bg.webp` CSS URL entirely; the file is retained unused. Every app route, direct search results, 404 and the standalone offline page now use the flat warm snow cream base (`#faf6ed`) with sparse, flat white/pale blue CSS snow dots. The 36 decorative dots are hidden from assistive technology, ignore pointer input, and fall slowly over 28–46 seconds without JavaScript animation or transforms. Reduced motion leaves them stationary at deterministic positions.
+
+Only the landing has two low, flat clay snow mounds along its bottom edge. The centered logo/search composition and borderless Apple glass panels remain. No image backgrounds, gradients, shadows, glow, borders or hover transforms are used; keyboard focus outlines remain visible.
+
+Validation: **154/154 tests pass**, strict typecheck and production build pass. Logs: [tests](./evidence/snow-tests.txt), [typecheck](./evidence/snow-typecheck.txt), [build](./evidence/snow-build.txt). The [production browser audit](./evidence/snow-browser.json) passes **50 checks**, with zero page errors and zero `/bg.webp` requests. It checks desktop/mobile landing and results, widths 320–1440, every app page plus 404/offline, no artwork requests, computed forbidden styles, retained glass, centered logo, landing-only mounds, falling/static reduced-motion dots, and keyboard access. Search screenshots replay the preserved real response from `evidence/snipduck-browser.json` only in Chromium; production retrieval is unchanged.
+
+Screenshots: [landing desktop](./evidence/snow-landing-desktop.png), [landing mobile](./evidence/snow-landing-mobile.png), [results desktop](./evidence/snow-results-desktop.png), [results mobile](./evidence/snow-results-mobile.png). Reproduce against `npm run start -- --port 3002` with `PLAYWRIGHT_MODULE=/path/to/playwright CHROME_PATH=/path/to/chrome AUDIT_URL=http://127.0.0.1:3002 node scripts/snow-audit.cjs`. This workspace's standard Playwright Chromium supports the local production server; its special workspace browser blocks loopback navigation.
+
+Final [validation summary](./evidence/snow-validation.json) records all checks and screenshots.

@@ -1,0 +1,834 @@
+{
+  "recordedAt": "2026-12-29T19:57:19.241Z",
+  "server": "next start (production)",
+  "checks": [
+    {
+      "label": "landing-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(238, 233, 223)",
+          "height": "66px"
+        },
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(241, 237, 229)",
+          "height": "88px"
+        }
+      ],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "results-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "landing-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(238, 233, 223)",
+          "height": "66px"
+        },
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(241, 237, 229)",
+          "height": "88px"
+        }
+      ],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "results-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(238, 233, 223)",
+          "height": "66px"
+        },
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(241, 237, 229)",
+          "height": "88px"
+        }
+      ],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/?q=urban+trees-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/claim-check-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/injection-lab-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/for-agents-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/benchmarks-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/offline.html-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/missing-snow-page-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(238, 233, 223)",
+          "height": "66px"
+        },
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(241, 237, 229)",
+          "height": "88px"
+        }
+      ],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/?q=urban+trees-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/claim-check-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/injection-lab-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/for-agents-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/benchmarks-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/offline.html-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/missing-snow-page-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(238, 233, 223)",
+          "height": "66px"
+        },
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(241, 237, 229)",
+          "height": "88px"
+        }
+      ],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/?q=urban+trees-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/claim-check-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/injection-lab-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/for-agents-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/benchmarks-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/offline.html-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/missing-snow-page-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(238, 233, 223)",
+          "height": "66px"
+        },
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(241, 237, 229)",
+          "height": "88px"
+        }
+      ],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/?q=urban+trees-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/claim-check-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/injection-lab-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/for-agents-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/benchmarks-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/offline.html-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/missing-snow-page-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(238, 233, 223)",
+          "height": "66px"
+        },
+        {
+          "content": "\"\"",
+          "bottom": "0px",
+          "background": "rgb(241, 237, 229)",
+          "height": "88px"
+        }
+      ],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/?q=urban+trees-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/claim-check-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/injection-lab-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/for-agents-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/benchmarks-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": "blur(24px) saturate(1.55)"
+    },
+    {
+      "label": "/offline.html-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "/missing-snow-page-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "base": "rgb(250, 246, 237)",
+      "forbidden": [],
+      "snow": {
+        "count": 36,
+        "hidden": "true",
+        "pointerEvents": "none",
+        "animation": "snow-fall",
+        "duration": "28s"
+      },
+      "mounds": [],
+      "glass": null
+    },
+    {
+      "label": "snow-falls-slowly",
+      "passed": true
+    },
+    {
+      "label": "reduced-motion-static-snow-/",
+      "passed": true
+    },
+    {
+      "label": "reduced-motion-static-snow-/?q=urban+trees",
+      "passed": true
+    },
+    {
+      "label": "reduced-motion-static-snow-/claim-check",
+      "passed": true
+    },
+    {
+      "label": "reduced-motion-static-snow-/offline.html",
+      "passed": true
+    },
+    {
+      "label": "keyboard-skip-and-search-focus",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "snow-landing-desktop.png",
+    "snow-results-desktop.png",
+    "snow-landing-mobile.png",
+    "snow-results-mobile.png"
+  ],
+  "errors": [],
+  "artworkRequests": [],
+  "resultsEvidence": "Browser-only replay of preserved live response from evidence/snipduck-browser.json. Production retrieval is unchanged."
+}

@@ -10,7 +10,7 @@ a{color:var(--accent);text-decoration:none}a:hover{color:#8e3b29}button,input,te
 @media(max-width:700px){.search-pill input{font-size:16px}.site-links a{display:inline-flex;align-items:center;min-height:44px}.example-chips button{min-height:32px}.code-tabs button{min-height:40px}}
 
 
-/* Flat color and frosted glass provide separation; the artwork supplies depth. */
+/* Flat warm snow, quiet flakes and borderless frosted glass on every route. */
 :root{--cream:#faf6ed;--ink:#39332c;--muted:#6b6055;--accent:#a0442e;--clay:#eee5d7;--glass:rgba(255,253,247,.76);--focus:rgba(172,91,65,.58)}
 html{scrollbar-color:#bc9d84 var(--cream);scrollbar-width:thin}
 ::selection{background:#f1c6ac;color:#462d22}
@@ -18,7 +18,13 @@ html{scrollbar-color:#bc9d84 var(--cream);scrollbar-width:thin}
 ::-webkit-scrollbar-track{background:var(--cream)}
 ::-webkit-scrollbar-thumb{background:#bc9d84;border-radius:20px}
 body{isolation:isolate}
-.home-shell::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--cream) url('/bg.webp') center center / cover no-repeat;pointer-events:none}
+.snowfall{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.snowfall span{position:absolute;top:var(--snow-start);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:#dbe7ed;opacity:.65;animation:snow-fall var(--snow-duration) var(--snow-delay) linear infinite}
+.snowfall span:nth-child(3n){background:#fff;opacity:.9}
+@keyframes snow-fall{from{top:-12px}to{top:100%}}
+.home-shell::before,.home-shell::after{content:"";position:absolute;bottom:0;z-index:-1;height:88px;width:60%;border-radius:50% 50% 0 0;pointer-events:none;background:#eee9df}
+.home-shell::before{left:0;width:54%;height:66px}
+.home-shell::after{right:0;background:#f1ede5}
 .wordmark,.brand{font-family:Georgia,'Times New Roman',serif}
 h2{font-weight:500}
 .app-shell{position:relative}
