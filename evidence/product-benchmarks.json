@@ -1,0 +1,516 @@
+[
+  {
+    "query": "urban trees cooling",
+    "recordedAt": "2026-12-29T17:26:40.842Z",
+    "pack": {
+      "query": "urban trees cooling",
+      "budgetTokens": 800,
+      "usedTokens": 800,
+      "savedTokens": 30911,
+      "results": [
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Urban temperatures are rising, and urban trees can help mitigate the consequences of heat stress. However, the influence of water availability on the evaporative cooling efficiency of trees across diverse urban settings remains insufficiently understood.",
+          "tokens": 64,
+          "relevanceScore": 5.402
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Thus, the novelty of our study is to bring a comprehensive approach to evaluate the relative importance of urban tree cooling main drivers: vegetation amount, local climate, surrounding urban environment and soil moisture content (including irrigation), in order to partition the relative effects of tree shading and tree evaporative cooling on human thermal comfort.",
+          "tokens": 92,
+          "relevanceScore": 5.067
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "A key focus of this study is the influence of different soil moisture content scenarios on the cooling performance of urban trees under average and extreme summer conditions.",
+          "tokens": 44,
+          "relevanceScore": 4.57
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Previous studies have shown that the overall cooling contribution from vegetation varies with species and design 29 , 60 . Many urban tree species with high drought resistance are not well understood in terms of their cooling dynamics 20 .",
+          "tokens": 60,
+          "relevanceScore": 4.399
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "And ( iii ) to what extent this cooling effect result from EC versus shading? Our study will contribute to provide guidance to more effectively evaluate whether urban trees and the irrigation of urban green areas are sufficient to address the current demands of heat mitigation and adaptation.",
+          "tokens": 74,
+          "relevanceScore": 4.332
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "To address the research gaps and these challenges, we aim to answer three research questions: ( i ) how does the built environment and ( ii ) soil moisture content affect the cooling services provided by urban trees?",
+          "tokens": 54,
+          "relevanceScore": 4.205
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Using these updates (version V5.6.1 2024), we observed good agreement between our findings and the expected tree shading and ET behaviour, suggesting that ENVI-met reliably captures the critical mechanisms of urban tree cooling relevant to this study.",
+          "tokens": 63,
+          "relevanceScore": 4.155
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "To investigate the cooling potential of urban trees and their interaction with soil moisture levels under various urban forms, we employed a multi-scale modelling approach using ENVI-met ( www.envi-met.com ) and WRF ( www.mmm.ucar.edu/models/wrf ), see Fig.",
+          "tokens": 65,
+          "relevanceScore": 4.086
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "As a result, any minor biases linked to grid sensitivity do not overshadow our principal findings on urban tree cooling efficacy. Furthermore, even without full access to the model’s source code, ENVI-met’s core simulations remain sufficiently reliable for our study objectives.",
+          "tokens": 70,
+          "relevanceScore": 3.481
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "The role of water management in maximising the cooling benefits of urban greenery is crucial. Our findings emphasise the need for comprehensive urban planning strategies that integrate water management with passive cooling solutions to mitigate urban heat.",
+          "tokens": 64,
+          "relevanceScore": 2.808
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Ideally, we should aim for tree groups, as relying on single urban trees can increase ecological vulnerability, especially since street trees often grow under suboptimal conditions 79 .",
+          "tokens": 47,
+          "relevanceScore": 2.401
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "This setup represents a best-case scenario for tree cooling performance.",
+          "tokens": 18,
+          "relevanceScore": 2.184
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Varying the relative soil moisture content ( \\(\\theta\\) ) is the most relevant parameterisation for understanding the impact of water on the thermal comfort improvements provided by urban trees.",
+          "tokens": 49,
+          "relevanceScore": 2.121
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=f33955d6-f037-44a8-a832-e8c3fb55a3de",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "This aligns with recent studies that also show models can systematically overestimate the cooling effect of trees during heat waves 59 .\n\nFig.",
+          "tokens": 36,
+          "relevanceScore": 1.743
+        }
+      ],
+      "warnings": [
+        "wikipedia: Source returned HTTP 429.",
+        "brave: Source returned HTTP 429.",
+        "bing: no parseable results matching query terms; the provider may be blocking or rewriting the query.",
+        "duckduckgo: no parseable results matching query terms; the provider may be blocking or rewriting the query.",
+        "https://www.pnas.org/doi/10.1073/pnas.2401210121: Source returned HTTP 403.",
+        "https://en.m.wikipedia.org/wiki/Urban: Source returned HTTP 429."
+      ]
+    },
+    "source": "Preserved live retrieval: quality-live-search.json"
+  },
+  {
+    "query": "retrieval augmented generation",
+    "recordedAt": "2026-12-29T18:17:24.866Z",
+    "pack": {
+      "query": "retrieval augmented generation",
+      "budgetTokens": 800,
+      "usedTokens": 493,
+      "savedTokens": 111137,
+      "results": [
+        {
+          "title": "[2005.11401] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+          "url": "https://arxiv.org/abs/2005.11401",
+          "publishedAt": null,
+          "freshness": "unknown",
+          "injectionFlags": [],
+          "quote": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) -- models which combine pre-trained parametric and non-parametric memory for language generation.",
+          "tokens": 47,
+          "relevanceScore": 7.647
+        },
+        {
+          "title": "Retrieval-augmented generation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+          "publishedAt": "2023-11-05T13:19:20.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Text chunking divides documents into smaller passages for indexing and retrieval in retrieval-augmented generation (RAG).",
+          "tokens": 31,
+          "relevanceScore": 7.317
+        },
+        {
+          "title": "What is RAG (Retrieval Augmented Generation)? | IBM",
+          "url": "https://www.ibm.com/think/topics/retrieval-augmented-generation",
+          "publishedAt": "2024-10-31T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Retrieval augmented generation, or RAG, is an architecture for optimizing the performance of an artificial intelligence (AI) model by connecting it with external knowledge bases.",
+          "tokens": 45,
+          "relevanceScore": 7.156
+        },
+        {
+          "title": "Retrieval-augmented generation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+          "publishedAt": "2023-11-05T13:19:20.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Retrieval-augmented generation ( RAG ) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources.",
+          "tokens": 42,
+          "relevanceScore": 6.869
+        },
+        {
+          "title": "What is RAG? - Retrieval-Augmented Generation AI Explained - AWS",
+          "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+          "publishedAt": null,
+          "freshness": "unknown",
+          "injectionFlags": [],
+          "quote": "Retrieval-Augmented Generation (RAG) is the process of optimizing the output of a large language model, so it references an authoritative knowledge base outside of its training data sources before generating a response.",
+          "tokens": 55,
+          "relevanceScore": 6.641
+        },
+        {
+          "title": "What is RAG (Retrieval Augmented Generation)? | IBM",
+          "url": "https://www.ibm.com/think/topics/retrieval-augmented-generation",
+          "publishedAt": "2024-10-31T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Learn how to use foundation models in IBM watsonx.ai to generate factually accurate output grounded in information in a knowledge base by applying the retrieval augmented generation pattern.",
+          "tokens": 48,
+          "relevanceScore": 6.479
+        },
+        {
+          "title": "Retrieval-augmented generation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+          "publishedAt": "2023-11-05T13:19:20.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "This approach provides the LLM with key information early in the prompt, encouraging it to prioritize the supplied data over pre-existing training knowledge.\n\nRetrieval-augmented generation (RAG) enhances large language models (LLMs) by incorporating an information-retrieval mechanism that allows models to access and utilize additional data beyond their original training set.",
+          "tokens": 95,
+          "relevanceScore": 5.287
+        },
+        {
+          "title": "Retrieval-augmented generation - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+          "publishedAt": "2023-11-05T13:19:20.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Reranking techniques can refine retriever performance by prioritizing the most relevant retrieved documents during training.\n\nOracle AI Database supports retrieval-augmented generation through AI Vector Search, which enables vector embeddings to be stored and queried alongside other data within the database.",
+          "tokens": 78,
+          "relevanceScore": 5.199
+        },
+        {
+          "title": "What is RAG? - Retrieval-Augmented Generation AI Explained - AWS",
+          "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+          "publishedAt": null,
+          "freshness": "unknown",
+          "injectionFlags": [],
+          "quote": "With knowledge bases for Amazon Bedrock, you can connect FMs to your data sources for RAG in just a few clicks. Vector conversions, retrievals, and improved output generation are all handled automatically.",
+          "tokens": 52,
+          "relevanceScore": 2.692
+        }
+      ],
+      "warnings": [
+        "https://www.databricks.com/blog/what-is-retrieval-augmented-generation: Source returned HTTP 404.",
+        "https://www.geeksforgeeks.org/nlp/what-is-retrieval-augmented-generation-rag/: no readable text after filtering."
+      ]
+    },
+    "source": "Live web retrieval"
+  },
+  {
+    "query": "heat pump efficiency",
+    "recordedAt": "2026-12-29T18:17:33.650Z",
+    "pack": {
+      "query": "heat pump efficiency",
+      "budgetTokens": 800,
+      "usedTokens": 800,
+      "savedTokens": 28947,
+      "results": [
+        {
+          "title": "HSPF2 Rating Guide: What is a Good Heat Pump Efficiency Rating? | Carrier",
+          "url": "https://www.carrier.com/us/en/residential/hvac-resources/hspf-rating/",
+          "publishedAt": "2026-10-06T12:19:00.000Z",
+          "freshness": "this-year",
+          "injectionFlags": [],
+          "quote": "SEER2 (Seasonal Energy Efficiency Ratio 2): Measures cooling efficiency. For Carrier heat pumps, a higher SEER2 rating indicates greater cooling efficiency under standardized test conditions.",
+          "tokens": 48,
+          "relevanceScore": 1.895
+        },
+        {
+          "title": "Air Source Heat Pump Efficiency | Savings, COP & SCOP Explained | EDF",
+          "url": "https://www.edfenergy.com/heating/electric/air-source-heat-pump/efficiency",
+          "publishedAt": null,
+          "freshness": "unknown",
+          "injectionFlags": [],
+          "quote": "The SCoP typically ranges between 3 and 4 for modern air source heat pumps, with a higher value meaning better efficiency.\n\nOutdoor temperatures can affect the efficiency of a heat pump.",
+          "tokens": 47,
+          "relevanceScore": 1.894
+        },
+        {
+          "title": "Heat Pumps - Performance and Efficiency Ratings",
+          "url": "https://www.engineeringtoolbox.com/heat-pump-efficiency-ratings-d_1117.html",
+          "publishedAt": "2008-11-24T04:25:03.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "The typical practical value for a heat pump is in the range 2 - 4 .\n\nThe Energy Efficiency Ratio - EER - is a measure of the cooling efficiency of a heat pump.",
+          "tokens": 40,
+          "relevanceScore": 1.888
+        },
+        {
+          "title": "What is a High Efficiency Heat Pump? | Energy Savings | Bryant",
+          "url": "https://www.bryant.com/en/us/products/heat-pumps/energy-efficient/",
+          "publishedAt": "0000-12-31T18:06:32.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "What is a high efficiency heat pump?   A high efficiency  heat pump  is a heating and cooling system designed to use less energy than lower-efficiency equipment while delivering comparable heating or cooling.",
+          "tokens": 52,
+          "relevanceScore": 1.872
+        },
+        {
+          "title": "What is a High Efficiency Heat Pump? | Energy Savings | Bryant",
+          "url": "https://www.bryant.com/en/us/products/heat-pumps/energy-efficient/",
+          "publishedAt": "0000-12-31T18:06:32.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Higher-efficiency heat pumps may reduce electricity consumption compared with lower-rated equipment.",
+          "tokens": 25,
+          "relevanceScore": 1.774
+        },
+        {
+          "title": "HSPF2 Rating Guide: What is a Good Heat Pump Efficiency Rating? | Carrier",
+          "url": "https://www.carrier.com/us/en/residential/hvac-resources/hspf-rating/",
+          "publishedAt": "2026-10-06T12:19:00.000Z",
+          "freshness": "this-year",
+          "injectionFlags": [],
+          "quote": "HSPF2 (Heating Seasonal Performance Factor 2): Measures heating efficiency. For Carrier heat pumps, a higher HSPF2 rating indicates greater heating efficiency under standardized test conditions.",
+          "tokens": 49,
+          "relevanceScore": 1.748
+        },
+        {
+          "title": "Heat Pump Efficiency Guide | SEER2 & HSPF2 Ratings Explained",
+          "url": "https://www.carrier.com/us/en/residential/hvac-resources/heat-pumps/heat-pump-efficiency/",
+          "publishedAt": "2026-09-15T11:03:00.000Z",
+          "freshness": "this-year",
+          "injectionFlags": [],
+          "quote": "Why it Matters:  A higher SEER2 rating means greater cooling efficiency and lower energy bills. Replacing an older system with a higher-efficiency heat pump may reduce cooling energy use.",
+          "tokens": 47,
+          "relevanceScore": 1.725
+        },
+        {
+          "title": "Heat Pump Efficiency Guide | SEER2 & HSPF2 Ratings Explained",
+          "url": "https://www.carrier.com/us/en/residential/hvac-resources/heat-pumps/heat-pump-efficiency/",
+          "publishedAt": "2026-09-15T11:03:00.000Z",
+          "freshness": "this-year",
+          "injectionFlags": [],
+          "quote": "HSPF2 measures a heat pump’s heating efficiency over the heating season.",
+          "tokens": 18,
+          "relevanceScore": 1.676
+        },
+        {
+          "title": "Heat Pump Efficiency Guide | SEER2 & HSPF2 Ratings Explained",
+          "url": "https://www.carrier.com/us/en/residential/hvac-resources/heat-pumps/heat-pump-efficiency/",
+          "publishedAt": "2026-09-15T11:03:00.000Z",
+          "freshness": "this-year",
+          "injectionFlags": [],
+          "quote": "SEER2 measures a heat pump’s cooling efficiency over a typical cooling season.",
+          "tokens": 20,
+          "relevanceScore": 1.627
+        },
+        {
+          "title": "Heat Pump Efficiency Guide | SEER2 & HSPF2 Ratings Explained",
+          "url": "https://www.carrier.com/us/en/residential/hvac-resources/heat-pumps/heat-pump-efficiency/",
+          "publishedAt": "2026-09-15T11:03:00.000Z",
+          "freshness": "this-year",
+          "injectionFlags": [],
+          "quote": "Contact your  local Carrier dealer  today to start your journey toward a more efficient home.\n\nHave questions about heat pump efficiency?",
+          "tokens": 35,
+          "relevanceScore": 1.625
+        },
+        {
+          "title": "Air Source Heat Pump Efficiency | Savings, COP & SCOP Explained | EDF",
+          "url": "https://www.edfenergy.com/heating/electric/air-source-heat-pump/efficiency",
+          "publishedAt": null,
+          "freshness": "unknown",
+          "injectionFlags": [],
+          "quote": "Since air source heat pumps take heat from the air, they'll work harder when it's colder outside.",
+          "tokens": 25,
+          "relevanceScore": 1.597
+        },
+        {
+          "title": "HSPF2 Rating Guide: What is a Good Heat Pump Efficiency Rating? | Carrier",
+          "url": "https://www.carrier.com/us/en/residential/hvac-resources/hspf-rating/",
+          "publishedAt": "2026-10-06T12:19:00.000Z",
+          "freshness": "this-year",
+          "injectionFlags": [],
+          "quote": "According to Carrier, HSPF2 stands for Heating Seasonal Performance Factor 2 and measures the heating efficiency of residential heat pumps over the heating season.",
+          "tokens": 41,
+          "relevanceScore": 1.596
+        },
+        {
+          "title": "Heat Pumps - Performance and Efficiency Ratings",
+          "url": "https://www.engineeringtoolbox.com/heat-pump-efficiency-ratings-d_1117.html",
+          "publishedAt": "2008-11-24T04:25:03.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Seasonal Energy Efficiency Ratio is a measure of the seasonal cooling efficiency of a heat pump or a consumer central air conditioning system.",
+          "tokens": 36,
+          "relevanceScore": 1.593
+        },
+        {
+          "title": "What is a High Efficiency Heat Pump? | Energy Savings | Bryant",
+          "url": "https://www.bryant.com/en/us/products/heat-pumps/energy-efficient/",
+          "publishedAt": "0000-12-31T18:06:32.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Some high-efficiency heat pumps are also designed for cold-climate operation.",
+          "tokens": 20,
+          "relevanceScore": 1.593
+        },
+        {
+          "title": "Heat Pump Efficiency Guide | SEER2 & HSPF2 Ratings Explained",
+          "url": "https://www.carrier.com/us/en/residential/hvac-resources/heat-pumps/heat-pump-efficiency/",
+          "publishedAt": "2026-09-15T11:03:00.000Z",
+          "freshness": "this-year",
+          "injectionFlags": [],
+          "quote": "A heat pump may lower heating costs, but actual savings depend on local electricity and fuel prices, climate, system efficiency and the equipment being replaced.",
+          "tokens": 41,
+          "relevanceScore": 1.567
+        },
+        {
+          "title": "Air Source Heat Pump Efficiency | Savings, COP & SCOP Explained | EDF",
+          "url": "https://www.edfenergy.com/heating/electric/air-source-heat-pump/efficiency",
+          "publishedAt": null,
+          "freshness": "unknown",
+          "injectionFlags": [],
+          "quote": "Heat pump design - the way a heat pump is designed has a big impact on performance. Certain models are made to deliver higher efficiency, helping you save energy whilst keeping your home warm.",
+          "tokens": 48,
+          "relevanceScore": 1.56
+        },
+        {
+          "title": "Heat Pumps - Performance and Efficiency Ratings",
+          "url": "https://www.engineeringtoolbox.com/heat-pump-efficiency-ratings-d_1117.html",
+          "publishedAt": "2008-11-24T04:25:03.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "The Heating Season Performance Factor - HSPF - is a measure of the overall heating efficiency of a heat pump during the season.",
+          "tokens": 32,
+          "relevanceScore": 1.557
+        },
+        {
+          "title": "HSPF2 Rating Guide: What is a Good Heat Pump Efficiency Rating? | Carrier",
+          "url": "https://www.carrier.com/us/en/residential/hvac-resources/hspf-rating/",
+          "publishedAt": "2026-10-06T12:19:00.000Z",
+          "freshness": "this-year",
+          "injectionFlags": [],
+          "quote": "The federal minimum HSPF2 for residential, air-source, split-system heat pumps is 7.5.",
+          "tokens": 22,
+          "relevanceScore": 1.463
+        },
+        {
+          "title": "Air Source Heat Pump Efficiency | Savings, COP & SCOP Explained | EDF",
+          "url": "https://www.edfenergy.com/heating/electric/air-source-heat-pump/efficiency",
+          "publishedAt": null,
+          "freshness": "unknown",
+          "injectionFlags": [],
+          "quote": "This gives a broader view of heat pump efficiency over an entire season as opposed to a given moment in time. It’s also known as SPF - Seasonal Performance Factor.",
+          "tokens": 41,
+          "relevanceScore": 1.453
+        },
+        {
+          "title": "What is a High Efficiency Heat Pump? | Energy Savings | Bryant",
+          "url": "https://www.bryant.com/en/us/products/heat-pumps/energy-efficient/",
+          "publishedAt": "0000-12-31T18:06:32.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "A high efficiency heat pump is a system designed to deliver maximum heating and cooling performance while using less energy, typically rated with higher SEER2 and HSPF2 values.",
+          "tokens": 44,
+          "relevanceScore": 1.342
+        },
+        {
+          "title": "Heat Pumps - Performance and Efficiency Ratings",
+          "url": "https://www.engineeringtoolbox.com/heat-pump-efficiency-ratings-d_1117.html",
+          "publishedAt": "2008-11-24T04:25:03.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "The Coefficient of Performance - COP - is the ratio of heat output to the amount of energy input for a heat pump.",
+          "tokens": 29,
+          "relevanceScore": 0.551
+        },
+        {
+          "title": "Heat Pumps - Performance and Efficiency Ratings",
+          "url": "https://www.engineeringtoolbox.com/heat-pump-efficiency-ratings-d_1117.html",
+          "publishedAt": "2008-11-24T04:25:03.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "If a heat pump delivers 3 units of heat for every unit of energy input - the COP is 3 .",
+          "tokens": 22,
+          "relevanceScore": 0.533
+        },
+        {
+          "title": "What is a High Efficiency Heat Pump? | Energy Savings | Bryant",
+          "url": "https://www.bryant.com/en/us/products/heat-pumps/energy-efficient/",
+          "publishedAt": "0000-12-31T18:06:32.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "These financial incentives can help lower the upfront  heat pump cost .",
+          "tokens": 18,
+          "relevanceScore": 0.523
+        }
+      ],
+      "warnings": [
+        "https://www.nature.com/articles/s41467-025-58014-y: Source request timed out."
+      ]
+    },
+    "source": "Live web retrieval"
+  }
+]

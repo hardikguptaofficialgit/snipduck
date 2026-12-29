@@ -31,5 +31,6 @@ test('stdio MCP initializes, lists tools, verifies, and reports protocol and inp
  const exit=await new Promise((resolve,reject)=>{child.on('close',resolve);child.on('error',reject);});assert.equal(exit,0,stderr);
  const responses=stdout.trim().split('\n').map(line=>JSON.parse(line));assert.equal(responses.length,8);
  assert.equal(responses[0].result.serverInfo.name,'snipduck');assert.deepEqual(responses[1].result.tools.map(t=>t.name),['snipduck_search','snipduck_verify']);
+ assert.deepEqual(responses[1].result.tools[0].inputSchema.properties.fresh.enum,['any','recent']);assert.equal(responses[1].result.tools[0].inputSchema.properties.site.type,'string');
  assert.equal(JSON.parse(responses[2].result.content[0].text).verdict,'supported');assert.equal(responses[3].result.isError,true);assert.equal(responses[4].error.code,-32601);assert.equal(responses[5].error.code,-32602);assert.deepEqual(responses[6].result,{});assert.equal(responses[7].error.code,-32700);
 });

@@ -1,0 +1,348 @@
+{
+  "sourceStyleAudit": {
+    "files": 16,
+    "violations": []
+  },
+  "recordedAt": "2026-12-29T18:23:15.637Z",
+  "server": "next start (production)",
+  "checks": [
+    {
+      "label": "home-desktop-hover-press",
+      "transforms": "none"
+    },
+    {
+      "label": "home-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "results-desktop-hover-press",
+      "transforms": "none"
+    },
+    {
+      "label": "results-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "home-mobile-hover-press",
+      "transforms": "none"
+    },
+    {
+      "label": "home-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "results-mobile-hover-press",
+      "transforms": "none"
+    },
+    {
+      "label": "results-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "loading-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "error-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "empty-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "claim-supported-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "claim-contradicted-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "claim-unsupported-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "injection-before-after-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "agents-copy-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-glass-page-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-glass-page-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-glass-page-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-glass-page-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "/missing-glass-page-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "results-width-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "playground-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "benchmarks-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "claim-shared-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "product-/benchmarks-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "product-/for-agents-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "product-/claim-check-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "reduced-motion-keyboard-focus",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    }
+  ],
+  "screenshots": [
+    "product-home-desktop.png",
+    "product-results-desktop.png",
+    "product-home-mobile.png",
+    "product-results-mobile.png",
+    "product-injection-mobile.png",
+    "product-history-desktop.png",
+    "product-agents-desktop.png",
+    "product-benchmarks-desktop.png",
+    "product-claim-desktop.png",
+    "product-benchmarks-mobile.png",
+    "product-for-agents-mobile.png",
+    "product-claim-check-mobile.png"
+  ],
+  "errors": [],
+  "resultsScreenshotSource": "Browser-only replay of the preserved live production response in evidence/snipduck-browser.json. App/API retrieval remains real.",
+  "liveResponseCapturedAt": "2026-12-29T17:34:23.002Z",
+  "glassStyles": {
+    "background": "url(\"http://localhost:3002/bg.webp\")",
+    "size": "cover",
+    "position": "fixed",
+    "logoRadius": "50%",
+    "logoFill": "rgba(0, 0, 0, 0)",
+    "glass": "blur(24px) saturate(1.55)",
+    "font": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Helvetica, Arial, sans-serif"
+  },
+  "productChecks": "Controls propagated; share query auto-ran with filters; Markdown clipboard, JSON download, search history replay/clear, playground response copy, recorded/live benchmarks, exact claim snapshot and confidence meter, claim history replay/clear.",
+  "endpointAndMetadataChecks": "Health, no-store, robots, sitemap, OG/Twitter logo metadata and styled 404 passed."
+}

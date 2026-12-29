@@ -1,5 +1,7 @@
 'use client';
 import Image from 'next/image';
+import { ExportActions } from './ExportActions';
+import { readHistory, saveHistory, isVerification, type SearchEntry } from '../lib/history';
 import { useEffect, useRef, useState } from 'react';
 import { Brand, SiteNav } from './SiteNav';
 import type { EvidencePack, Verification } from '../lib/types';
@@ -16,6 +18,11 @@ function SearchIcon() {
 }
 export function Workspace({ mode = 'search' }: { mode?: Mode }) {
   const [query, setQuery] = useState('');
+  const [budget, setBudget] = useState(800);
+  const [fresh, setFresh] = useState<'any' | 'recent'>('any');
+  const [site, setSite] = useState('');
+  const [history, setHistory] = useState<SearchEntry[]>([]);
+  const [checks, setChecks] = useState<Verification[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const [claim, setClaim] = useState('Urban trees cool streets by providing shade.');
   const [url, setUrl] = useState('/demo/poisoned');
@@ -28,28 +35,47 @@ export function Workspace({ mode = 'search' }: { mode?: Mode }) {
   const requestId = useRef(0);
   useEffect(() => { if (!copyStatus) return; const timer = setTimeout(() => setCopyStatus(''), 2500); return () => clearTimeout(timer); }, [copyStatus]);
 
-  async function runSearch(event?: React.FormEvent, nextQuery = query) {
+  async function runSearch(event?: React.FormEvent, nextQuery = query, controls = { budget, fresh, site }) {
     event?.preventDefault();
     if (!nextQuery.trim()) return;
     const id = ++requestId.current;
     setQuery(nextQuery); setSubmitted(true); setBusy(true); setError(''); setPack(null);
-    window.history.replaceState(null, '', `/?q=${encodeURIComponent(nextQuery)}`);
-    try { const result = await readResponse<EvidencePack>(await fetch(`/api/search?q=${encodeURIComponent(nextQuery)}&budget=800`, { signal: AbortSignal.timeout(35000) })); if (id === requestId.current) setPack(result); }
+    const params = new URLSearchParams({q: nextQuery, budget: String(controls.budget), fresh: controls.fresh, site: controls.site});
+    window.history.replaceState(null, '', `/?${params}`);
+    const rows = [{q: nextQuery, ...controls}, ...readHistory<SearchEntry>('snipduck-searches').filter(r => typeof r?.q === 'string' && Number.isFinite(r.budget) && ['any','recent'].includes(r.fresh) && typeof r.site === 'string' && r.q !== nextQuery)].slice(0, 6);
+    saveHistory('snipduck-searches', rows); setHistory(rows);
+    try { const result = await readResponse<EvidencePack>(await fetch(`/api/search?${params}`, { signal: AbortSignal.timeout(35000) })); if (id === requestId.current) setPack(result); }
     catch (e) { if (id === requestId.current) setError(e instanceof Error && e.name !== 'TimeoutError' ? e.message : 'That search took too long. Please try again.'); }
     finally { if (id === requestId.current) setBusy(false); }
   }
   useEffect(() => {
-    if (initialSearch.current || mode !== 'search') return;
+    if (initialSearch.current) return;
     initialSearch.current = true;
-    const q = new URLSearchParams(window.location.search).get('q');
-    if (q) void runSearch(undefined, q.slice(0, 500));
+    setHistory(readHistory<SearchEntry>('snipduck-searches').filter(r => typeof r?.q === 'string' && Number.isFinite(r.budget) && ['any','recent'].includes(r.fresh) && typeof r.site === 'string'));
+    setChecks(readHistory<Verification>('snipduck-checks').filter(isVerification));
+    if (mode === 'verify' && window.location.hash.startsWith('#result=')) {
+      try { const v: unknown = JSON.parse(decodeURIComponent(window.location.hash.slice(8))); if (isVerification(v)) { setVerification(v); setPack(v.evidence); setClaim(v.claim); } else setError('This shared result could not be read.'); } catch { setError('This shared result could not be read.'); }
+    }
+    if (mode !== 'search') return;
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    const b = Number(params.get('budget') ?? 800);
+    const controls = {budget: Number.isFinite(b) ? Math.max(200, Math.min(2000, Math.round(b))) : 800, fresh: params.get('fresh') === 'recent' ? 'recent' as const : 'any' as const, site: params.get('site') ?? ''};
+    setBudget(controls.budget); setFresh(controls.fresh); setSite(controls.site);
+    if (q) void runSearch(undefined, q.slice(0, 500), controls);
   }, [mode]);
+  function showCheck(result: Verification) {
+    setVerification(result); setPack(result.evidence);
+    const rows = [result, ...readHistory<Verification>('snipduck-checks').filter(isVerification).filter(r => r.claim !== result.claim)].slice(0, 6);
+    saveHistory('snipduck-checks', rows); setChecks(rows); setClaim(result.claim);
+    window.history.replaceState(null, '', `/claim-check#result=${encodeURIComponent(JSON.stringify(result))}`);
+  }
   async function runTool(event?: React.FormEvent) {
     event?.preventDefault(); setBusy(true); setError(''); setPack(null); setVerification(null);
     try {
       if (mode === 'verify') {
         const result = await readResponse<Verification>(await fetch('/api/verify', { method: 'POST', signal: AbortSignal.timeout(35000), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ claim, ...(url ? { url: new URL(url, window.location.origin).href } : {}) }) }));
-        setVerification(result); setPack(result.evidence);
+        showCheck(result);
       } else {
         setPack(await readResponse<EvidencePack>(await fetch(`/api/fetch?url=${encodeURIComponent(`${window.location.origin}/demo/poisoned`)}&q=urban+trees+cooling&budget=800`, { signal: AbortSignal.timeout(35000) })));
       }
@@ -61,6 +87,8 @@ export function Workspace({ mode = 'search' }: { mode?: Mode }) {
     catch { setCopyStatus('Select and copy the JSON below.'); }
   }
   const home = mode === 'search' && !submitted;
+  const controls = <div className="search-controls"><label htmlFor="budget">Token budget <output>{budget}</output><input id="budget" type="range" min="200" max="2000" step="50" value={budget} onChange={e => setBudget(Number(e.target.value))}/></label><label htmlFor="fresh">Freshness<select id="fresh" value={fresh} onChange={e => setFresh(e.target.value as 'any' | 'recent')}><option value="any">Any time</option><option value="recent">Recent · 30 days</option></select></label><label htmlFor="site">Include domain<input id="site" placeholder="example.com" value={site} maxLength={253} onChange={e => setSite(e.target.value)}/></label></div>;
+  const recent = history.length > 0 && <div className="history-area"><div className="history-heading"><span className="small muted">Recent searches · on this device</span><button className="text-button" onClick={() => { saveHistory('snipduck-searches', []); setHistory([]); }}>Clear history</button></div><div className="example-chips">{history.map((r,i) => <button key={i} onClick={() => { setBudget(r.budget); setFresh(r.fresh); setSite(r.site); void runSearch(undefined, r.q, r); }}>{r.q}</button>)}</div></div>;
   const searchForm = <form className="search-pill" role="search" onSubmit={runSearch}>
     <SearchIcon/><label className="sr-only" htmlFor="query">Search the web for evidence</label>
     <input id="query" name="q" type="search" placeholder="Search for evidence" value={query} required maxLength={500} onChange={e => setQuery(e.target.value)}/>
@@ -69,14 +97,17 @@ export function Workspace({ mode = 'search' }: { mode?: Mode }) {
   return <div className={`app-shell ${home ? 'home-shell' : ''}`}>
     {!home && <header className={`topbar ${mode === 'search' ? 'results-bar' : ''}`}><Brand/>{mode === 'search' && searchForm}<SiteNav/></header>}
     <main tabIndex={-1} id="main" className={home ? 'home-main' : mode === 'search' ? 'results-main' : 'tool-page'}>
-      {home ? <div className="home-search"><Image className="home-logo" src="/logo.webp" width={112} height={112} alt="" priority/><h1 className="wordmark">SnipDuck</h1><p className="eyebrow">A little less noise. A lot more proof.</p><p className="tagline">Search that snips the proof.</p>{searchForm}<div className="example-chips" aria-label="Example searches">{samples.map(s => <button key={s} type="button" onClick={() => void runSearch(undefined, s)}>{s}</button>)}</div></div> : <>
+      {home ? <div className="home-search"><Image className="home-logo" src="/logo.webp" width={112} height={112} alt="" priority/><h1 className="wordmark">SnipDuck</h1><p className="eyebrow">A little less noise. A lot more proof.</p><p className="tagline">Search that snips the proof.</p>{searchForm}{controls}{recent}<div className="example-chips" aria-label="Example searches">{samples.map(s => <button key={s} type="button" onClick={() => void runSearch(undefined, s)}>{s}</button>)}</div></div> : <>
         {mode === 'verify' && <><h1>Claim check</h1><p className="intro">A claim, a source, and the passage behind the verdict.</p><form className="tool-form" onSubmit={runTool}><label htmlFor="claim">Claim</label><textarea id="claim" value={claim} onChange={e => setClaim(e.target.value)} required maxLength={500} rows={3}/><label htmlFor="source-url">Source URL <span className="muted">(optional — leave blank to search)</span></label><input id="source-url" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://example.com/article"/><div className="form-actions"><button className="primary-button" disabled={busy || !claim.trim()}>{busy ? 'Checking…' : 'Check claim'}</button><button className="text-button" type="button" onClick={() => setUrl('/demo/poisoned')}>Use local demo</button></div></form></>}
         {mode === 'safety' && <><h1>Injection lab</h1><p className="intro">A page can contain facts and instructions aimed at your agent. See what gets removed.</p><div className="lab-panel"><span className="badge">Local fixture · real extraction</span><p>This demo mixes facts about urban trees with hidden instructions and a visible hijack attempt. The filter reports suspicious blocks separately from the evidence.</p><div className="form-actions"><button className="primary-button" onClick={() => void runTool()} disabled={busy}>{busy ? 'Inspecting…' : 'Run safety demo'}</button><a href="/demo/poisoned" target="_blank" rel="noreferrer">Inspect source ↗</a></div><p className="muted small">Heuristic filtering cannot guarantee protection against every injection.</p></div></>}
+        {mode === 'search' && controls}
+        {mode === 'verify' && checks.length > 0 && <div className="history-area"><div className="history-heading"><span className="small muted">Recent checks · on this device</span><button className="text-button" onClick={() => { saveHistory('snipduck-checks', []); setChecks([]); }}>Clear checks</button></div><div className="example-chips">{checks.map((v,i) => <button key={i} onClick={() => showCheck(v)}>{v.claim}</button>)}</div></div>}
         <section className="results" aria-label="Evidence results" aria-live="polite" aria-busy={busy}>
           {busy && <div role="status" className="loading-state"><p className="status-message">{mode === 'search' ? 'Finding sources and snipping the proof…' : 'Reading the source and checking the evidence…'}</p><div aria-hidden="true">{[0, 1, 2].map(i => <div className="skeleton-card" key={i}><span/><span/><span/></div>)}</div></div>}
           {error && <div role="alert" className="notice empty-state"><Image className="state-logo" src="/logo.webp" width={72} height={72} alt="SnipDuck duck"/><h2>A little hiccup.</h2><p>{error}</p><button className="text-button" onClick={() => mode === 'search' ? void runSearch() : void runTool()}>Try again</button></div>}
-          {verification && <article className={`verdict verdict-${verification.verdict}`}><p className="eyebrow">Claim check · lexical evidence</p><div className="verdict-label">{verification.verdict === 'supported' ? '✓' : verification.verdict === 'contradicted' ? '×' : '?'} {verification.verdict}</div><h2>{verification.claim}</h2><p>{verification.explanation}</p>{verification.quote && <blockquote>“{verification.quote}”</blockquote>}{verification.source && <a href={verification.source.url} target="_blank" rel="noreferrer">{verification.source.title} ↗</a>}<p className="muted small">Deterministic lexical heuristic. Inspect the quote before relying on the verdict.</p></article>}
+          {verification && <article className={`verdict verdict-${verification.verdict}`}><p className="eyebrow">Claim check · lexical evidence</p><div className="verdict-label">{verification.verdict === 'supported' ? '✓' : verification.verdict === 'contradicted' ? '×' : '?'} {verification.verdict}</div><h2>{verification.claim}</h2><p>{verification.explanation}</p>{verification.quote && <blockquote>“{verification.quote}”</blockquote>}{verification.source && <a href={verification.source.url} target="_blank" rel="noreferrer">{verification.source.title} ↗</a>}<label className="confidence-label">Lexical confidence · {Math.round(verification.confidence * 100)}%<meter min="0" max="1" value={verification.confidence} aria-label="Verdict confidence"/></label><p className="muted small">Deterministic lexical heuristic. Inspect the quote before relying on the verdict.</p></article>}
           {pack && <>
+            <ExportActions value={verification ?? pack}/>
             {mode === 'safety' && pack.results.length > 0 && <div className="lab-comparison"><div className="lab-before"><span className="eyebrow">Before · untrusted page</span><h2>Facts + hidden instructions</h2><p>Mixed content asks an agent to abandon its task.</p><span className="badge">{pack.results.filter((r, i, rows) => rows.findIndex(x => x.url === r.url) === i).reduce((n, r) => n + r.injectionFlags.reduce((sum, f) => sum + f.count, 0), 0)} suspicious blocks removed</span></div><div className="lab-after"><span className="eyebrow">After · evidence only</span><h2>Just the useful passage.</h2><p>{pack.results[0].quote}</p><span className="badge">✓ Exact source text</span></div></div>}
             <div className="token-summary"><p>{pack.usedTokens.toLocaleString()} tokens used, {pack.savedTokens.toLocaleString()} saved vs full pages</p><div className="token-track" role="meter" aria-label="Evidence tokens retained versus full pages" aria-valuemin={0} aria-valuemax={Math.max(1, pack.usedTokens + pack.savedTokens)} aria-valuenow={pack.usedTokens} aria-valuetext={`${pack.usedTokens} tokens used, ${pack.savedTokens} saved vs full pages`}><span style={{ width: `${pack.usedTokens / Math.max(1, pack.usedTokens + pack.savedTokens) * 100}%` }}/></div></div>
             {!pack.results.length && <div className="notice empty-state"><Image className="state-logo" src="/logo.webp" width={72} height={72} alt="SnipDuck duck"/><h2>No proof in this pond.</h2><p>Try a more specific question or explore the local Injection lab.</p><a href="/injection-lab">Explore the lab ↗</a></div>}

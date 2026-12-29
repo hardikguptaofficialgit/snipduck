@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 const examples = {
-  curl: `curl -G http://localhost:3000/api/search \\\n  --data-urlencode 'q=urban trees cooling' \\\n  --data 'budget=800'`,
+  curl: ["curl -G http://localhost:3000/api/search \\", "  --data-urlencode 'q=urban trees cooling' \\", "  --data 'budget=800&fresh=any' \\", "  --data-urlencode 'site=example.com'"].join('\n'),
   'MCP config': JSON.stringify({ mcpServers: { snipduck: { command: 'node', args: ['--experimental-strip-types', '/absolute/path/to/snipduck/mcp/server.mjs'] } } }, null, 2)
 };
 export function AgentExamples() {

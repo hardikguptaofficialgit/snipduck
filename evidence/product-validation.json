@@ -1,0 +1,53 @@
+{
+  "recordedAt": "2026-12-29T18:24:13.828Z",
+  "tests": {
+    "command": "npm test",
+    "passed": 128,
+    "failed": 0,
+    "existing": 119,
+    "added": 9,
+    "log": "product-tests.txt"
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "passed": true,
+    "log": "product-typecheck.txt"
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true,
+    "log": "product-build.txt"
+  },
+  "browser": {
+    "command": "node scripts/product-audit.cjs",
+    "production": true,
+    "passed": 53,
+    "errors": [],
+    "styleViolations": [],
+    "screenshots": [
+      "product-home-desktop.png",
+      "product-results-desktop.png",
+      "product-home-mobile.png",
+      "product-results-mobile.png",
+      "product-injection-mobile.png",
+      "product-history-desktop.png",
+      "product-agents-desktop.png",
+      "product-benchmarks-desktop.png",
+      "product-claim-desktop.png",
+      "product-benchmarks-mobile.png",
+      "product-for-agents-mobile.png",
+      "product-claim-check-mobile.png"
+    ],
+    "report": "product-browser.json",
+    "productChecks": "Controls propagated; share query auto-ran with filters; Markdown clipboard, JSON download, search history replay/clear, playground response copy, recorded/live benchmarks, exact claim snapshot and confidence meter, claim history replay/clear."
+  },
+  "benchmarkRecordings": "product-benchmarks.json",
+  "limitations": [
+    "Token counts estimate passage text, excluding JSON metadata; full-page baseline is all readable extracted text.",
+    "Three recorded live queries are illustrative, not representative performance statistics.",
+    "UI screenshots replay a preserved live search response; claim and injection flows use real local extraction.",
+    "Recent means published within 30 days; sources without dates are excluded.",
+    "Claim confidence measures lexical overlap and does not establish truth.",
+    "Claim sharing embeds the result snapshot in a URL fragment; links can be long."
+  ]
+}

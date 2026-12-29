@@ -141,7 +141,8 @@ export function parseSearchResults(html: string, provider: SearchProvider): Sear
 export async function discover(query: string, load: typeof fetchHtml = fetchHtml): Promise<{hits:SearchHit[];warnings:string[]}> {
   const warnings: string[]=[];
   const merged: SearchHit[]=[];
-  const queryTerms=[...new Set(keywords(query))];
+  const queryTerms=[...new Set(keywords(query.replace(/\bsite:[^\s]+/g,'')))];
+  const domain = query.match(/\bsite:([^\s]+)/)?.[1] ?? '';
   const deadline=Date.now()+20000;
   for(const provider of ['bing-rss','wikipedia','hn-algolia','brave','bing','duckduckgo'] as const) {
     try {
@@ -149,6 +150,7 @@ export async function discover(query: string, load: typeof fetchHtml = fetchHtml
       if(Date.now()>=deadline) {warnings.push('Search providers took too long; try again in a moment.');break;}
       const {html}=await load(endpoint,0,Math.min(deadline,Date.now()+5000));
       const hits=parseSearchResults(html,provider).filter(hit=>{
+        if (domain && !matchesSite(hit.url,domain)) return false;
         const words=new Set(keywords(`${hit.title} ${hit.snippet}`));
         return queryTerms.filter(term=>words.has(term)).length>=Math.min(2,Math.ceil(queryTerms.length/2));
       });
@@ -178,14 +180,26 @@ export function validateBudget(value: unknown = 800): number {
   if(!Number.isInteger(budget) || budget<1 || budget>4000) throw new Error('Budget must be a whole number between 1 and 4000.');
   return budget;
 }
-async function searchUncached(query: string, budgetTokens=800, io: {discover: typeof discover; fetchSource: typeof fetchSource} = {discover,fetchSource}): Promise<EvidencePack> {
+export type SearchFilters = { fresh: 'any' | 'recent'; site: string };
+export function validateFilters(fresh: unknown = 'any', site: unknown = ''): SearchFilters {
+  if (fresh !== 'any' && fresh !== 'recent') throw new Error('Freshness must be any or recent.');
+  if (typeof site !== 'string') throw new Error('Site must be a domain such as example.com.');
+  const domain = site.trim().toLowerCase();
+  if (domain && (domain.length > 253 || !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(domain))) throw new Error('Site must be a domain such as example.com, without a URL or path.');
+  return { fresh, site: domain };
+}
+function matchesSite(url: string, site: string) {
+  const host = new URL(url).hostname.toLowerCase();
+  return !site || host === site || host.endsWith('.' + site);
+}
+async function searchUncached(query: string, budgetTokens=800, io: {discover: typeof discover; fetchSource: typeof fetchSource} = {discover,fetchSource}, filters: SearchFilters = {fresh:'any',site:''}): Promise<EvidencePack> {
   query=validateQuery(query);budgetTokens=validateBudget(budgetTokens);
-  const {hits,warnings}=await io.discover(query);
-  const sources=await Promise.all(hits.slice(0,6).map(async hit=>{
+  const {hits,warnings}=await io.discover(filters.site ? `${query} site:${filters.site}` : query);
+  const sources=await Promise.all(hits.filter(hit=>matchesSite(hit.url,filters.site)).slice(0,6).map(async hit=>{
     try {const source=await io.fetchSource(hit.url,hit.title); if(!source.text) warnings.push(`${hit.url}: no readable text after filtering.`);return source;}
     catch(error){warnings.push(`${hit.url}: ${error instanceof Error ? error.message : 'Page unavailable.'}`);return null;}
   }));
-  return packEvidence(query,budgetTokens,sources.filter((s):s is Source=>s!==null),warnings);
+  return packEvidence(query,budgetTokens,sources.filter((s):s is Source=>s!==null && matchesSite(s.url,filters.site) && (filters.fresh==='any' || s.freshness==='recent')), [...warnings, ...(filters.fresh==='recent' ? ['Recent filter: only sources dated within the last 30 days; undated sources excluded.'] : [])]);
 }
 export async function fetchEvidence(url: string, query: string, budgetTokens=800): Promise<EvidencePack> {
   query=validateQuery(query);budgetTokens=validateBudget(budgetTokens);
@@ -194,8 +208,9 @@ export async function fetchEvidence(url: string, query: string, budgetTokens=800
 }
 
 // Test transports remain isolated from the live, per-process query cache.
-const cachedSearch=createQueryCache((query,budget)=>searchUncached(query,budget));
-export async function search(query:string,budgetTokens=800,io?:{discover:typeof discover;fetchSource:typeof fetchSource}):Promise<EvidencePack> {
+const cachedSearch=createQueryCache((query,budget,filters)=>searchUncached(query,budget,undefined,JSON.parse(filters || '{}')));
+export async function search(query:string,budgetTokens=800,io?:{discover:typeof discover;fetchSource:typeof fetchSource}, filters: SearchFilters = {fresh:'any',site:''}):Promise<EvidencePack> {
   query=validateQuery(query);budgetTokens=validateBudget(budgetTokens);
-  return io ? searchUncached(query,budgetTokens,io) : cachedSearch(query,budgetTokens);
+  filters=validateFilters(filters.fresh,filters.site);
+  return io ? searchUncached(query,budgetTokens,io,filters) : cachedSearch(query,budgetTokens,JSON.stringify(filters));
 }
