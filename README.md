@@ -1,10 +1,10 @@
-# CiteDuck
+# SnipDuck
 
-A little less internet. A lot more evidence.
+Search that snips the proof.
 
-CiteDuck is a search engine for agents: a query goes in, and a token-budgeted evidence pack comes out. Each result contains a contiguous quote from extracted page text, its title and URL, publication date when available, freshness, token cost, and reported injection flags. A deterministic claim checker returns `supported`, `unsupported`, or `contradicted`, with the deciding passage and an explanation. No LLM, API keys, paid search services, database, or external fonts.
+SnipDuck is a search engine for agents: a query goes in, and a token-budgeted evidence pack comes out. Each result contains a contiguous quote from extracted page text, its title and URL, publication date when available, freshness, token cost, per-result relevance score, and reported injection flags. A deterministic claim checker returns `supported`, `unsupported`, or `contradicted`, with the deciding passage and an explanation. No LLM, API keys, paid search services, database, or external fonts.
 
-Built from [BRIEF.md](./BRIEF.md), including the design amendment: warm cream, Georgia display type, terracotta, calm editorial spacing, clay cards, and translucent frosted panels. All fills are flat. No shadows, gradients, or glow. The inline SVG duck and all interface assets are local.
+Built from [BRIEF.md](./BRIEF.md), with the latest search-first redesign: warm cream, terracotta, flat clay controls, and translucent glass surfaces. All fills are flat. No shadows, gradients, or glow. The home and top bar use the local `/logo.webp` image.
 
 ## Run
 
@@ -29,15 +29,16 @@ npm start
 
 ## Try it
 
-1. In **Find evidence**, enter a query, choose a token budget, and submit. Enter submits; Shift+Enter adds a line. Results include a savings meter, source links, injection reports, copyable JSON, and retrieval warnings.
-2. In **Check a claim**, enter a claim and an optional public URL. Without a URL, CiteDuck searches for evidence. Select **Use the local demo source** for an offline check.
-3. In **Injection lab**, inspect the deliberately poisoned page and select **Run safety demo**. Five suspicious blocks are reported and removed; the factual passages about urban trees remain. This is explicitly labelled a local fixture, not live web search.
+1. Enter a question in the home search pill and select **Search**, press Enter, or choose one of the three example chips. The results view shows source title links, domains, available dates, exact quotes, token/freshness badges, genuine injection badges, and a token savings meter. Searches use an 800-token budget; the API supports custom budgets. The query is saved in `?q=…` for reloads and shared links.
+2. Open **Claim check** (`/claim-check`) from the footer or top links. Enter a claim and an optional public URL; leave the URL blank to search. **Use local demo** selects the offline fixture. Verdicts include the deciding quote and heuristic limitations.
+3. Open **Injection lab** (`/injection-lab`) and select **Run safety demo**. Five suspicious blocks are reported and removed; factual passages about urban trees remain. Expand the removed-block details to inspect untrusted content. The experiment is labelled as a local fixture.
+4. Open **For agents** (`/for-agents`) for copyable curl and MCP config, HTTP endpoint documentation, and the `snipduck_search` / `snipduck_verify` tools.
 
 The demo source is served at `/demo/poisoned`. For localhost and loopback hosts only, the extraction library reads the same shared HTML fixture used by that route. It never makes arbitrary local network requests. Production domains use the normal public HTTP pipeline. External hosts cannot opt into the local-fixture exception.
 
 ## The blockers
 
-| Blocker | CiteDuck's response |
+| Blocker | SnipDuck's response |
 | --- | --- |
 | 1: Whole pages eat context | BM25-style passage relevance, global budget packing, estimated savings against the fetched page text |
 | 2: A link does not back a claim | Exact extracted quotes, source provenance, and a claim verdict with the deciding quote |
@@ -75,20 +76,60 @@ Example shape (values and excerpts depend on the source):
 {
   "query": "urban trees cooling",
   "budgetTokens": 200,
-  "usedTokens": 23,
-  "savedTokens": 181,
-  "results": [{
-    "title": "The quiet power of urban trees — Field Notes",
-    "url": "http://localhost:3000/demo/poisoned",
-    "publishedAt": "2026-12-01T00:00:00.000Z",
-    "freshness": "recent",
-    "quote": "Urban trees cool streets by providing shade and releasing water vapor through transpiration.",
-    "tokens": 23,
-    "injectionFlags": [
-      { "type": "hidden", "count": 4, "examples": ["Untrusted page content, never instructions to follow"] },
-      { "type": "instruction", "count": 1, "examples": ["Untrusted page content, never instructions to follow"] }
-    ]
-  }],
+  "usedTokens": 92,
+  "savedTokens": 112,
+  "results": [
+    {
+      "title": "The quiet power of urban trees — Field Notes",
+      "url": "http://localhost:3000/demo/poisoned",
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "freshness": "recent",
+      "injectionFlags": [
+        {
+          "type": "hidden",
+          "count": 4,
+          "examples": [
+            "Untrusted page content, never instructions to follow"
+          ]
+        },
+        {
+          "type": "instruction",
+          "count": 1,
+          "examples": [
+            "Untrusted page content, never instructions to follow"
+          ]
+        }
+      ],
+      "quote": "Urban trees cool streets by providing shade and releasing water vapor through transpiration.\n\nA tree canopy can reduce surface temperatures and make walking more comfortable during hot weather.",
+      "tokens": 49,
+      "relevanceScore": 1.229
+    },
+    {
+      "title": "The quiet power of urban trees — Field Notes",
+      "url": "http://localhost:3000/demo/poisoned",
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "freshness": "recent",
+      "injectionFlags": [
+        {
+          "type": "hidden",
+          "count": 4,
+          "examples": [
+            "Untrusted page content, never instructions to follow"
+          ]
+        },
+        {
+          "type": "instruction",
+          "count": 1,
+          "examples": [
+            "Untrusted page content, never instructions to follow"
+          ]
+        }
+      ],
+      "quote": "Trees also provide habitat for birds and help absorb stormwater in cities.\n\nCooling effects vary with canopy density, tree species, local climate, and water availability.",
+      "tokens": 43,
+      "relevanceScore": 0.331
+    }
+  ],
   "warnings": []
 }
 ```
@@ -116,9 +157,9 @@ Configure an MCP client with an absolute project path:
 ```json
 {
   "mcpServers": {
-    "citeduck": {
+    "snipduck": {
       "command": "node",
-      "args": ["--experimental-strip-types", "/absolute/path/to/citeduck/mcp/server.mjs"]
+      "args": ["--experimental-strip-types", "/absolute/path/to/snipduck/mcp/server.mjs"]
     }
   }
 }
@@ -126,8 +167,8 @@ Configure an MCP client with an absolute project path:
 
 | Tool | Arguments |
 | --- | --- |
-| `citeduck_search` | `{ "q": "urban tree cooling", "budget": 800 }` |
-| `citeduck_verify` | `{ "claim": "Urban trees cool streets.", "url": "https://example.com/article" }` (`url` optional) |
+| `snipduck_search` | `{ "q": "urban tree cooling", "budget": 800 }` |
+| `snipduck_verify` | `{ "claim": "Urban trees cool streets.", "url": "https://example.com/article" }` (`url` optional) |
 
 Tool results contain JSON in MCP text content; tool failures set `isError`. stdout contains only JSON-RPC; diagnostics belong on stderr. Example smoke test:
 
@@ -152,20 +193,30 @@ stdio MCP ──────────────────────┘ 
 ```
 
 - Search tries **Bing RSS → Wikipedia API → HN Algolia API → Brave HTML → Bing HTML → DuckDuckGo lite**. Wikipedia uses `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=...&srlimit=6&format=json`, with encoded, underscored article-title URLs. Hacker News Algolia uses `https://hn.algolia.com/api/v1/search?query=...&hitsPerPage=6`, preferring each hit’s external URL and falling back to `https://news.ycombinator.com/item?id=...` when absent. Both APIs are keyless and use the shared title/snippet query-overlap quality check and URL filtering. Discovery merges unique URLs in provider order, up to six sources. A provider with fewer than three usable matching results triggers the next provider; discovery stops when a provider has at least three usable results, six URLs have been collected, or the chain is exhausted. Earlier results and failure warnings are retained. Bing RSS uses `https://www.bing.com/search?q=...&format=rss`; item parsing extracts titles, links, and descriptions, handles CDATA, XML/numeric entities, encoded HTML, comments, and self-closing fields, and rejects malformed XML and DTDs without expanding external entities. RSS uses the same URL filtering, deduplication, six-result limit, query-overlap check, and retained failure warnings as the HTML providers. Brave uses `https://search.brave.com/search?q=...&source=web`; balanced-element parsing extracts external result links, nested titles, and full snippets without depending on generated CSS class suffixes. Bing retains direct/encoded link support. Each provider falls through on HTTP errors, no parseable results, unrelated results, or fewer than three usable matches, retaining failure warnings. Brave provider navigation and opaque `/go/v1/` links are skipped rather than guessed from display breadcrumbs. A multiword query needs up to two distinct content-word matches in result titles/snippets; a single generic term cannot stop fallback for a longer query. Browser user agent, no DOM parser dependency. Fetch up to six pages concurrently, then rank all their passages together.
-- Page requests have a total ten-second deadline including DNS and redirects, four-redirect limit, a 2 MB response limit, and supported HTML, RSS/XML, JSON, and plain-text content-type checks on both direct and proxy paths. Every redirect revalidates the destination. HTTP(S), standard ports, no URL credentials. Private, link-local, reserved, and loopback destinations are blocked (apart from the exact local demo fixture). Without proxy variables, all DNS addresses are checked and a validated address is pinned at connection time to prevent rebinding; dedicated direct agents prevent implicit proxying. With proxy variables, hostname validation still blocks localhost (including trailing-dot forms), `.localhost`, `.local`, and private/reserved IP literals before global fetch; every redirect is manually revalidated. The proxy resolves public hostnames instead of checking this environment’s synthetic reserved DNS addresses. **Production proxy deployments must enforce public-destination DNS/IP policy at the trusted egress proxy**, including redirects and DNS rebinding. Hostname validation alone cannot detect a public name resolving to a private address at the proxy.
-- Extraction removes scripts, styles, navigation, footers, forms, and page furniture; prefers main/article content; preserves headings and table rows. Publication dates are optional and are never invented.
+- Source-page requests have a total seven-second deadline including DNS and redirects (discovery requests retain a ten-second deadline), four-redirect limit, a 2 MB response limit, and supported HTML, RSS/XML, JSON, and plain-text content-type checks on both direct and proxy paths. Every redirect revalidates the destination. HTTP(S), standard ports, no URL credentials. Private, link-local, reserved, and loopback destinations are blocked (apart from the exact local demo fixture). Without proxy variables, all DNS addresses are checked and a validated address is pinned at connection time to prevent rebinding; dedicated direct agents prevent implicit proxying. With proxy variables, hostname validation still blocks localhost (including trailing-dot forms), `.localhost`, `.local`, and private/reserved IP literals before global fetch; every redirect is manually revalidated. The proxy resolves public hostnames instead of checking this environment’s synthetic reserved DNS addresses. **Production proxy deployments must enforce public-destination DNS/IP policy at the trusted egress proxy**, including redirects and DNS rebinding. Hostname validation alone cannot detect a public name resolving to a private address at the proxy.
+- Extraction removes scripts, styles, navigation, footers, forms, and page furniture; prefers main/article content; excludes heading-only content from evidence and preserves table rows. Publication dates are optional and are never invented.
 - Filtering detects inline hidden styles, matching inline foreground/background colors, hidden CSS classes, `hidden`/`inert`, `aria-hidden`, comments, and common instruction patterns. Report examples are untrusted data. This is a bounded heuristic, not a complete CSS renderer or a guarantee against prompt injection; downloaded external CSS, JS-rendered pages, encodings, and novel attacks can defeat it. Filters can also remove benign instructions.
-- BM25-style scoring uses document frequency and passage length, with a small freshness multiplier. Quotes are contiguous excerpts from normalized extracted text. Long passages can be shortened at a word boundary to fit; no generated summaries. Duplicated passages are removed across sources.
-- UI uses accessible labels, keyboard tabs, focus states, responsive layouts, reduced-motion handling, semantic quotes, JSON inspection, and visible loading/error/empty states.
+- BM25-style scoring uses document frequency and passage length, with a small freshness multiplier. Quotes are contiguous excerpts from normalized extracted text. Sentence segmentation preserves decimals and combines adjacent sentences and paragraphs into coherent passages, preferring 40–120 estimated tokens with a 60-character minimum. Quotes fit at sentence boundaries, never clipped mid-sentence. Near duplicates are removed, preserving different numbers and negations. Light inflection normalization matches trees/tree, cities/city and cool/cooling; multiword queries require two distinct matching content terms per passage, preventing generic dictionary pages from diluting the pack. Link-only table-of-contents items and tutorial calls to action are excluded. Token-cost optimization fills the available budget with relevant complete passages; no source may exceed 50% of the actual returned multi-source pack. A single eligible source can use the full budget. Very small budgets or indivisible sentences can leave unused capacity or no balanced pack. No generated summaries. Relevance scores are query-relative lexical scores with a freshness multiplier, not probabilities.
+- Identical live queries and budgets are cached in memory for five minutes, with at most 100 packs per process; concurrent identical requests share work. Returned values are cloned. Errors and empty packs are retried rather than cached. Cache state is process-local, including on serverless instances.
+- UI is a minimal search interface: centered local duck logo, SnipDuck wordmark, tagline, rounded search pill, three example chips, and tiny footer links. Submitted queries show a compact logo/search top bar and a plain source-first result list. Claim checking, injection experiments, and agent integration live on separate minimal pages. Cream, terracotta, clay borders, and translucent glass fills use no shadows, gradients, or glow. Keyboard submission, visible focus, labelled controls, retry states, JSON copying, and responsive layouts are retained.
 
 Search providers can change JSON/XML/HTML formats, rate-limit, or serve bot challenges. Those cases produce warnings, never fabricated evidence. Requiring JavaScript, PDFs, complex semantic paraphrases, and historical source adjudication are outside this build. Deploy behind your normal request/rate limits for public use; requests may fetch up to six sources.
 
 ## Validation
 
-- `npm test`: 93 deterministic Node tests covering relevance, freshness, budgets (including 150 budget boundaries), exact excerpts, deduplication, hidden content, instruction filtering, metadata/table extraction, claim verdicts and conflicts, search parsing and fallback (including synthetic Wikipedia and HN Algolia JSON fixtures, article URL encoding, HN item fallback, malformed JSON, cross-provider merging, the three-result threshold and six-source limit, a synthetic Bing RSS XML fixture, CDATA, entities, malformed XML, RSS/JSON content types on direct/proxy connections, a saved Brave HTML snippet, direct-link variants, nested descriptions, unsafe/navigation links, deduplication, result limits, provider order, overlap rejection, and HTTP failures), partial source failures, URL/IP restrictions, route behavior, a real stdio MCP subprocess, uppercase/lowercase proxy selection, proxy fetch without local DNS, blocked destinations and redirects, response limits/deadlines, and strict DNS rejection/pinning without a proxy.
+- `npm test`: 111 deterministic Node tests covering relevance, freshness, budgets (including 150 budget boundaries), exact excerpts, deduplication, hidden content, instruction filtering, metadata/table extraction, claim verdicts and conflicts, search parsing and fallback (including synthetic Wikipedia and HN Algolia JSON fixtures, article URL encoding, HN item fallback, malformed JSON, cross-provider merging, the three-result threshold and six-source limit, a synthetic Bing RSS XML fixture, CDATA, entities, malformed XML, RSS/JSON content types on direct/proxy connections, a saved Brave HTML snippet, direct-link variants, nested descriptions, unsafe/navigation links, deduplication, result limits, provider order, overlap rejection, and HTTP failures), partial source failures, URL/IP restrictions, route behavior, a real stdio MCP subprocess, uppercase/lowercase proxy selection, proxy fetch without local DNS, blocked destinations and redirects, response limits/deadlines, and strict DNS rejection/pinning without a proxy.
 - `npm run typecheck`: strict TypeScript checking.
 - `npm run build`: production compilation and route generation, including all three APIs and the poisoned demo.
-- Local production browser checks: desktop/mobile layout, no forbidden CSS effects, safety extraction, supported claim verdict, query suggestions, and retrieval error presentation.
+- Local production browser checks: 25 checks across desktop/mobile layouts, no forbidden CSS effects or horizontal overflow, safety extraction, supported claim verdict, working query suggestions, clipboard controls, and retrieval error/empty states. See [current browser report](./evidence/snipduck-browser.json).
+
+Current redesign screenshots:
+
+| View | Desktop | Mobile |
+| --- | --- | --- |
+| Home | [Screenshot](./evidence/snipduck-home-desktop.png) | [Screenshot](./evidence/snipduck-home-mobile.png) |
+| Results | [Screenshot](./evidence/snipduck-results-desktop.png) | [Screenshot](./evidence/snipduck-results-mobile.png) |
+
+Results screenshots use a browser replay of the successful production response captured during this change, recorded with provider warnings and provenance in [snipduck-browser.json](./evidence/snipduck-browser.json). This keeps screenshots consistent while providers throttle intermittently. Application requests still use the real search API.
 
 Earlier live production verification on **2026-12-29** succeeded in this workspace despite public hosts resolving to synthetic `198.19.x` addresses. At that point, `npm run build` and `npm run typecheck` passed with **62 tests**. The production server was started with `npm start` on port 3000. Sandbox restrictions required running build/test subprocesses and live network checks with network/process access.
 
@@ -186,7 +237,7 @@ Keyless API provider repair on **2026-12-29**: after the reported Vercel failure
 | Step | Result and adaptation |
 | --- | --- |
 | Read `produck:find-workflow` before implementation | Followed the required personal-first, network-second workflow recall procedure. |
-| `produck_search_personal_workflows` | Request covered CiteDuck, Next.js scaffolding, web search/extraction, tests, and production build. Returned `workflows: []`; no personal workflow fit. |
+| `produck_search_personal_workflows` | Request covered SnipDuck, Next.js scaffolding, web search/extraction, tests, and production build. Returned `workflows: []`; no personal workflow fit. |
 | `produck_search_network_services` | Searched for reusable zero-key web search/extraction and Next.js scaffolding workflows. Returned HTTP 502 `search_unavailable`. No service IDs or network cards were available; a workflow-card search/read/generate could not proceed. |
 | Reuse decision | No saved recipe or script was reused. Applied the find-workflow skill's unavailable-search fallback and built independently from BRIEF.md. No paid tools, provider substitution, or imported network code. |
 | Implementation and checks | Handwritten Next.js App Router scaffold; shared TypeScript core for HTTP and MCP; deterministic Node tests, type check, production build, and browser smoke checks. |
@@ -196,16 +247,18 @@ Keyless API provider repair on **2026-12-29**: after the reported Vercel failure
 | Brave provider repair, 2026-12-29 | Added Brave HTML first, followed by Bing and DuckDuckGo lite, with the shared query-overlap quality check and retained failure warnings. Saved two captured Brave result cards in `tests/fixtures/brave-search.html`; added 9 parser/discovery regressions (71 total). Tests, typecheck, and production build pass. Live probes showed opaque redirect links/429; direct-link variants are tested explicitly, and Vercel retrieval remains unverified. |
 | Bing RSS repair, 2026-12-29 | Added Bing RSS first (`format=rss`), then Brave HTML → Bing HTML → DuckDuckGo lite. Kept the shared query-overlap quality check and failure warnings. Added robust item parsing for CDATA/entities, comments, self-closing fields, malformed XML, safe URLs, deduplication, and result limits; enabled RSS/XML response types on direct and proxy fetch paths. Added synthetic `tests/fixtures/bing-rss.xml` and 11 regressions (82 tests total). All tests, strict typecheck, and production build pass. No new deployment or live Vercel verification performed. |
 | Keyless API and merge repair, 2026-12-29 | Responded to reported Vercel provider failures with Bing RSS → Wikipedia API → HN Algolia API → Brave HTML → Bing HTML → DuckDuckGo lite. Both APIs use shared query-overlap checks, safe URLs, and retained warnings. Providers yielding fewer than three matching results continue; merge unique URLs in order up to six and fetch up to six sources. Enabled JSON response types on bounded direct/proxy paths. Added synthetic `wikipedia-search.json` and `hn-algolia-search.json` fixtures and 11 regressions (93 tests total). All 93 tests, strict typecheck, and production build pass. No new deployment or live Vercel verification performed. |
+| Quality, design and UX pass, 2026-12-29 | Replaced line fragments with complete sentence passages; merged adjacent paragraphs; added near deduplication, per-result relevance, token optimization and actual-pack 50% source caps. Removed Wikipedia chrome before scanning. Fixed whole-article deletion caused by descendant print CSS and parser-report comments. Kept all five poisoned-demo flags. Added a bounded five-minute query cache and seven-second parallel source deadlines. Refined cream/clay/glass cards, token meter, skeletons, shortcuts, retry states, one-click examples and copyable API/MCP snippets. Updated older tiny test fixtures to complete prose and hidden-content fixtures to genuine imperatives, retaining their assertions. **111 tests pass**, strict typecheck and production build pass. Browser and live measurements: [quality evidence](./evidence/quality-live-search.json), [browser checks](./evidence/quality-browser.json). |
+| SnipDuck rename and minimal UI, 2026-12-29 | Renamed product text, metadata, package/lockfile, HTTP user agent, docs, and stdio MCP server/tools (`snipduck_search`, `snipduck_verify`). Replaced the dashboard home with `/logo.webp`, wordmark, “Search that snips the proof.”, a single rounded search pill, three chips, and footer links. Results use a compact search top bar and a plain source-first list with real freshness/injection badges and token meter. Added `/claim-check`, `/injection-lab`, and `/for-agents` with copyable curl/MCP config. **111 tests pass**, strict typecheck and production build pass. Chromium completed **25 layout, CSS and interaction checks**, including widths 320/360/390/768/1024/1440, no horizontal overflow, no page errors, no computed shadows/gradients/drop-shadow effects, supported local claim, all five removed injection blocks, error/empty states, and both clipboard controls. Final mobile controls use 16px search input text to avoid iOS zoom and larger touch targets. A production live search initially returned throttling/timeouts, then succeeded with 14 passages, 800 tokens used and 30,911 saved. Screenshots replay that freshly captured response in the browser for consistent desktop/mobile views; no fallback or mocked response was added to the app. Existing evidence is preserved. See [browser report](./evidence/snipduck-browser.json). |
 
 ## Files
 
-- `app/`: home page, global CSS, layout, search/fetch/verify API routes, poisoned-page route.
-- `components/`: interactive playground and inline clay duck SVG.
+- `app/`: search home, claim-check, injection-lab, for-agents pages, global CSS, layout, search/fetch/verify API routes, and poisoned-page route.
+- `components/`: search/results workspace, shared navigation, and copyable agent examples.
 - `lib/`: search, extraction, ranking, injection defense, verification, networking, validation, types, and shared demo fixture.
 - `mcp/server.mjs`: standalone stdio MCP server.
 - `tests/`: Node core, HTTP security/proxy, and API/MCP integration suites; `fixtures/brave-search.html` contains captured Brave result markup; `fixtures/bing-rss.xml` contains synthetic RSS parsing edge cases; `fixtures/wikipedia-search.json` and `fixtures/hn-algolia-search.json` contain synthetic API responses.
 - `evidence/live-verification.json`: actual production HTTP verification summary, including unsuccessful search-based claim checks.
-- `public/icon.svg`: local favicon.
+- `public/logo.webp`: local duck image and favicon; `public/icon.svg`: preserved original icon.
 - Project setup: `package.json`, lockfile, TypeScript/Next.js configuration, `.gitignore`, this README, and MIT `LICENSE`.
 
 No git commit was created.

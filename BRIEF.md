@@ -1,9 +1,9 @@
-# CiteDuck — Quackathon build brief
+# SnipDuck — Quackathon build brief
 Theme (drawn via Produck): Build a search engine for agents. Blockers solved: 1 whole page comes back, 2 link doesn't back claim, 3 pages can give orders, 5 old pages win.
 Deadline: Dec 31, 7:30 PM IST. Solo, Hardik Gupta.
 
 ## Product
-CiteDuck: search engine for agents. Query in -> token-budgeted evidence pack out:
+SnipDuck: search engine for agents. Query in -> token-budgeted evidence pack out:
 exact quotes (not whole pages), source URL + title, published/freshness date when found,
 injection flags (hidden/imperative page text stripped + reported), token savings vs full pages.
 Plus claim verification: claim + URL (or claim + query) -> supported / unsupported / contradicted
@@ -26,7 +26,7 @@ with the exact quote that decides it.
 - API routes: GET /api/search?q=&budget= ; POST /api/verify {claim,url?} ; GET /api/fetch?url=&q=
   JSON responses shaped for agents: {query, budgetTokens, usedTokens, savedTokens, results:[{title,url,
   publishedAt, freshness, quote, tokens, injectionFlags}], warnings:[]}
-- MCP server: mcp/server.mjs stdio JSON-RPC with tools citeduck_search, citeduck_verify calling the same lib.
+- MCP server: mcp/server.mjs stdio JSON-RPC with tools snipduck_search, snipduck_verify calling the same lib.
 - Demo poisoned page route /demo/poisoned with hidden instruction text, to prove blocker 3 live.
 - Tests: node --test for ranking, injection detection, claim verdict, token budget. All must pass.
 - README.md: what/why, blockers mapped, API + MCP usage, architecture, Produck trace log section,
@@ -52,3 +52,7 @@ with the exact quote that decides it.
 Everything like Claude: warm cream canvas, serif display type, terracotta accent, calm editorial
 spacing, soft rounded composer-style search box — rendered in clay + glass material:
 flat clay fills, thick borders, frosted glass panels, WITHOUT shadows, without gradients, without glow.
+
+## Latest UI amendment — 2026-12-29
+
+SnipDuck. Tagline: “Search that snips the proof.” This amendment supersedes earlier dashboard and decorative-layout directions: a cream search home with the local `/logo.webp`, wordmark, single search pill, three example chips, and tiny Claim check / Injection lab / For agents / GitHub links. Results use a small logo/search top bar and a plain list of sources, dates, exact quotes, and genuine badges. Secondary tools have separate minimal pages. Clay + glass, terracotta, no shadows, gradients, or glow. Preserve all evidence files.

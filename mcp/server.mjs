@@ -4,8 +4,8 @@ import { search, validateBudget, validateQuery } from '../lib/search.ts';
 import { verify } from '../lib/verify.ts';
 import { validateSourceUrl } from '../lib/api.ts';
 const tools = [
-  { name:'citeduck_search', description:'Search the web for exact, injection-filtered quotes within a token budget. Returns provenance, dates, savings and warnings.', inputSchema:{type:'object',properties:{q:{type:'string',minLength:1,maxLength:500},budget:{type:'integer',minimum:1,maximum:4000,default:800}},required:['q'],additionalProperties:false} },
-  { name:'citeduck_verify', description:'Check a claim using a URL or web search. Deterministic lexical heuristic; returns a deciding quote and limitations.', inputSchema:{type:'object',properties:{claim:{type:'string',minLength:1,maxLength:500},url:{type:'string'}},required:['claim'],additionalProperties:false} }
+  { name:'snipduck_search', description:'Search the web for exact, injection-filtered quotes within a token budget. Returns provenance, dates, savings and warnings.', inputSchema:{type:'object',properties:{q:{type:'string',minLength:1,maxLength:500},budget:{type:'integer',minimum:1,maximum:4000,default:800}},required:['q'],additionalProperties:false} },
+  { name:'snipduck_verify', description:'Check a claim using a URL or web search. Deterministic lexical heuristic; returns a deciding quote and limitations.', inputSchema:{type:'object',properties:{claim:{type:'string',minLength:1,maxLength:500},url:{type:'string'}},required:['claim'],additionalProperties:false} }
 ];
 const send = value => process.stdout.write(JSON.stringify(value)+'\n');
 async function handle(message) {
@@ -13,15 +13,15 @@ async function handle(message) {
   if(message.id===undefined) return;
   const reply=result=>send({jsonrpc:'2.0',id:message.id,result});
   try {
-    if(message.method==='initialize') return reply({protocolVersion:'2024-11-05',capabilities:{tools:{listChanged:false}},serverInfo:{name:'citeduck',version:'1.0.0'}});
+    if(message.method==='initialize') return reply({protocolVersion:'2024-11-05',capabilities:{tools:{listChanged:false}},serverInfo:{name:'snipduck',version:'1.0.0'}});
     if(message.method==='ping') return reply({});
     if(message.method==='tools/list') return reply({tools});
     if(message.method==='tools/call') {
       const {name,arguments:args={}}=message.params ?? {};
       try {
         let result;
-        if(name==='citeduck_search') result=await search(validateQuery(args.q),validateBudget(args.budget ?? 800));
-        else if(name==='citeduck_verify') result=await verify(validateQuery(args.claim),args.url ? validateSourceUrl(args.url) : undefined);
+        if(name==='snipduck_search') result=await search(validateQuery(args.q),validateBudget(args.budget ?? 800));
+        else if(name==='snipduck_verify') result=await verify(validateQuery(args.claim),args.url ? validateSourceUrl(args.url) : undefined);
         else {send({jsonrpc:'2.0',id:message.id,error:{code:-32602,message:'Unknown tool'}});return;}
         return reply({content:[{type:'text',text:JSON.stringify(result)}]});
       } catch(error) {return reply({isError:true,content:[{type:'text',text:error instanceof Error?error.message:'Tool failed.'}]});}

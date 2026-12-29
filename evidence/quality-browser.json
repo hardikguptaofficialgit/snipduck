@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "effects": []
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "effects": []
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "effects": []
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "effects": []
+    }
+  ],
+  "errors": [],
+  "keyboard": "slash focus and Ctrl+Enter verified",
+  "claim": "supported",
+  "injectionBlocks": 5,
+  "copyQuote": "passed",
+  "copyMcp": "passed"
+}

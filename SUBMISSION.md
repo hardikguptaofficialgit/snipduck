@@ -1,15 +1,17 @@
-# CiteDuck — submission write-up draft
+# SnipDuck — submission write-up draft
+
+Search that snips the proof.
 
 ## What we built
-CiteDuck is a search engine for agents. An agent sends a question and a token
-budget; CiteDuck returns an evidence pack: exact quotes from the right pages,
+SnipDuck is a search engine for agents. An agent sends a question and a token
+budget; SnipDuck returns an evidence pack: exact quotes from the right pages,
 each with source URL, title, freshness date when found, and injection flags —
 inside the budget, with tokens saved vs full pages reported. It also verifies
 claims: claim + URL (or claim + query) returns supported / unsupported /
 contradicted with the exact deciding quote.
 
-Interfaces: web playground, JSON API (`/api/search`, `/api/verify`,
-`/api/fetch`), and an MCP server (`citeduck_search`, `citeduck_verify`) so any
+Interfaces: minimal search UI with dedicated claim-check, injection-lab, and agent pages, JSON API (`/api/search`, `/api/verify`,
+`/api/fetch`), and an MCP server (`snipduck_search`, `snipduck_verify`) so any
 agent can call it directly. Zero API keys, zero paid services.
 
 ## Blockers attacked (theme: build a search engine for agents)
@@ -29,11 +31,11 @@ agent can call it directly. Zero API keys, zero paid services.
   find-workflow searched personal + network workflows before scaffolding.
 - Iterated against real failures found by testing the deployed app: search
   providers block datacenter IPs (Brave 429, DuckDuckGo 403), so provider
-  chain became Bing RSS → Brave → Bing HTML → DuckDuckGo lite, each with a
+  chain became Bing RSS → Wikipedia API → HN Algolia API → Brave → Bing HTML → DuckDuckGo lite, each with a
   query-overlap quality check so spam/dictionary results trigger fallback.
-- 71+ deterministic tests, strict TypeScript, production build green.
+- 111 deterministic tests, strict TypeScript, production build green.
 
 ## Links
-- Repo: https://github.com/hardikguptaofficialgit/citeduck
+- Repo: https://github.com/hardikguptaofficialgit/snipduck
 - Demo: <deployed URL>
 - Video: <video URL>

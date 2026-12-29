@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-12-29T17:36:28.001034+00:00",
+  "tests": {
+    "command": "npm test",
+    "passed": 111,
+    "failed": 0
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "passed": true
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true
+  },
+  "browserChecks": 25,
+  "browserPageErrors": [],
+  "forbiddenComputedEffects": 0,
+  "browserReport": "snipduck-browser.json",
+  "screenshots": [
+    "snipduck-home-desktop.png",
+    "snipduck-results-desktop.png",
+    "snipduck-home-mobile.png",
+    "snipduck-results-mobile.png"
+  ],
+  "existingEvidence": "Preserved without modification"
+}

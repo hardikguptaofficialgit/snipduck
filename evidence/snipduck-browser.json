@@ -1,0 +1,325 @@
+{
+  "recordedAt": "2026-12-29T17:35:43.738Z",
+  "server": "next start (production)",
+  "checks": [
+    {
+      "label": "home-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "results-desktop",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "forbidden": []
+    },
+    {
+      "label": "home-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "results-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "search-error-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "empty-results-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "claim-supported-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "injection-expanded-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "agents-mcp-mobile",
+      "width": 390,
+      "scrollWidth": 390,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-360",
+      "width": 360,
+      "scrollWidth": 360,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "forbidden": []
+    },
+    {
+      "label": "/-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/claim-check-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/injection-lab-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    },
+    {
+      "label": "/for-agents-width-1024",
+      "width": 1024,
+      "scrollWidth": 1024,
+      "forbidden": []
+    }
+  ],
+  "screenshots": [
+    "snipduck-home-desktop.png",
+    "snipduck-results-desktop.png",
+    "snipduck-home-mobile.png",
+    "snipduck-results-mobile.png"
+  ],
+  "errors": [],
+  "liveSearch": {
+    "httpStatus": 200,
+    "pack": {
+      "query": "urban trees cooling",
+      "budgetTokens": 800,
+      "usedTokens": 800,
+      "savedTokens": 30911,
+      "results": [
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Urban temperatures are rising, and urban trees can help mitigate the consequences of heat stress. However, the influence of water availability on the evaporative cooling efficiency of trees across diverse urban settings remains insufficiently understood.",
+          "tokens": 64,
+          "relevanceScore": 5.402
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Thus, the novelty of our study is to bring a comprehensive approach to evaluate the relative importance of urban tree cooling main drivers: vegetation amount, local climate, surrounding urban environment and soil moisture content (including irrigation), in order to partition the relative effects of tree shading and tree evaporative cooling on human thermal comfort.",
+          "tokens": 92,
+          "relevanceScore": 5.067
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "A key focus of this study is the influence of different soil moisture content scenarios on the cooling performance of urban trees under average and extreme summer conditions.",
+          "tokens": 44,
+          "relevanceScore": 4.57
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Previous studies have shown that the overall cooling contribution from vegetation varies with species and design 29 , 60 . Many urban tree species with high drought resistance are not well understood in terms of their cooling dynamics 20 .",
+          "tokens": 60,
+          "relevanceScore": 4.399
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "And ( iii ) to what extent this cooling effect result from EC versus shading? Our study will contribute to provide guidance to more effectively evaluate whether urban trees and the irrigation of urban green areas are sufficient to address the current demands of heat mitigation and adaptation.",
+          "tokens": 74,
+          "relevanceScore": 4.332
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "To address the research gaps and these challenges, we aim to answer three research questions: ( i ) how does the built environment and ( ii ) soil moisture content affect the cooling services provided by urban trees?",
+          "tokens": 54,
+          "relevanceScore": 4.205
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Using these updates (version V5.6.1 2024), we observed good agreement between our findings and the expected tree shading and ET behaviour, suggesting that ENVI-met reliably captures the critical mechanisms of urban tree cooling relevant to this study.",
+          "tokens": 63,
+          "relevanceScore": 4.155
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "To investigate the cooling potential of urban trees and their interaction with soil moisture levels under various urban forms, we employed a multi-scale modelling approach using ENVI-met ( www.envi-met.com ) and WRF ( www.mmm.ucar.edu/models/wrf ), see Fig.",
+          "tokens": 65,
+          "relevanceScore": 4.086
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "As a result, any minor biases linked to grid sensitivity do not overshadow our principal findings on urban tree cooling efficacy. Furthermore, even without full access to the model’s source code, ENVI-met’s core simulations remain sufficiently reliable for our study objectives.",
+          "tokens": 70,
+          "relevanceScore": 3.481
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "The role of water management in maximising the cooling benefits of urban greenery is crucial. Our findings emphasise the need for comprehensive urban planning strategies that integrate water management with passive cooling solutions to mitigate urban heat.",
+          "tokens": 64,
+          "relevanceScore": 2.808
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Ideally, we should aim for tree groups, as relying on single urban trees can increase ecological vulnerability, especially since street trees often grow under suboptimal conditions 79 .",
+          "tokens": 47,
+          "relevanceScore": 2.401
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "This setup represents a best-case scenario for tree cooling performance.",
+          "tokens": 18,
+          "relevanceScore": 2.184
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "Varying the relative soil moisture content ( \\(\\theta\\) ) is the most relevant parameterisation for understanding the impact of water on the thermal comfort improvements provided by urban trees.",
+          "tokens": 49,
+          "relevanceScore": 2.121
+        },
+        {
+          "title": "Impact of soil moisture content on urban tree evaporative cooling and human thermal comfort | npj Urban Sustainability",
+          "url": "https://www.nature.com/articles/s42949-025-00220-0?error=cookies_not_supported&code=b54f4983-f190-4042-b251-9a28c88a1a7a",
+          "publishedAt": "2025-05-16T00:00:00.000Z",
+          "freshness": "older",
+          "injectionFlags": [],
+          "quote": "This aligns with recent studies that also show models can systematically overestimate the cooling effect of trees during heat waves 59 .\n\nFig.",
+          "tokens": 36,
+          "relevanceScore": 1.743
+        }
+      ],
+      "warnings": [
+        "bing-rss: no parseable results matching query terms; the provider may be blocking or rewriting the query.",
+        "wikipedia: Source returned HTTP 429.",
+        "brave: Source returned HTTP 429.",
+        "bing: no parseable results matching query terms; the provider may be blocking or rewriting the query.",
+        "duckduckgo: no parseable results matching query terms; the provider may be blocking or rewriting the query.",
+        "https://www.pnas.org/doi/10.1073/pnas.2401210121: fetch failed"
+      ]
+    }
+  },
+  "liveResponseCapturedAt": "2026-12-29T17:34:23.002Z",
+  "resultsScreenshotSource": "Browser replay of the production live search response captured at liveResponseCapturedAt; the application uses the real search API.",
+  "demoRemovedBlocks": 5
+}

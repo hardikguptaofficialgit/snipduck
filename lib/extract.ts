@@ -27,7 +27,9 @@ export function extractPage(html: string, url: string, fallbackTitle = ''): Sour
   let body = cleaned.html.replace(/<(head|nav|footer|header|form|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');
   const main = body.match(/<(main|article)\b[^>]*>([\s\S]*?)<\/\1\s*>/i);
   if(main) body = main[2];
+  body = body.replace(/<(li|p)\b[^>]*>\s*(?:<a\b[^>]*>(?:(?!<\/?a\b)[\s\S])*?<\/a>\s*)+<\/\1\s*>/gi,'\n');
+  body = body.replace(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]\s*>/gi,'\n');
   body = body.replace(/<\/(?:td|th)\s*>\s*<(?:td|th)\b[^>]*>/gi,' | ').replace(/<\/?(?:p|div|h[1-6]|tr|li|section|br|blockquote|ul|ol|table)\b[^>]*>/gi,'\n');
-  const text = plainText(body);
+  const text = plainText(body).split(/\n(?:References|Further reading|External links|Bibliography)\s*\n/i)[0].trim();
   return {title,url,text,publishedAt,freshness:freshness(publishedAt),injectionFlags:cleaned.flags,fullTokens:tokens(plainText(html))};
 }

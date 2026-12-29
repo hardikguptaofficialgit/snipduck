@@ -26,10 +26,10 @@ test('verification API rejects invalid JSON, missing claims, unsafe URLs and ove
 test('stdio MCP initializes, lists tools, verifies, and reports protocol and input errors',async()=>{
  const child=spawn(process.execPath,['--experimental-strip-types','mcp/server.mjs'],{cwd:process.cwd(),stdio:['pipe','pipe','pipe']});
  let stdout='',stderr='';child.stdout.on('data',d=>stdout+=d);child.stderr.on('data',d=>stderr+=d);
- const messages=[{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2024-11-05'}},{jsonrpc:'2.0',method:'notifications/initialized'},{jsonrpc:'2.0',id:2,method:'tools/list'},{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'citeduck_verify',arguments:{claim:'Urban trees cool streets by providing shade.',url:'http://localhost:3000/demo/poisoned'}}},{jsonrpc:'2.0',id:4,method:'tools/call',params:{name:'citeduck_search',arguments:{q:''}}},{jsonrpc:'2.0',id:5,method:'unknown'},{jsonrpc:'2.0',id:6,method:'tools/call',params:{name:'not_a_tool'}},{jsonrpc:'2.0',id:7,method:'ping'}];
+ const messages=[{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2024-11-05'}},{jsonrpc:'2.0',method:'notifications/initialized'},{jsonrpc:'2.0',id:2,method:'tools/list'},{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'snipduck_verify',arguments:{claim:'Urban trees cool streets by providing shade.',url:'http://localhost:3000/demo/poisoned'}}},{jsonrpc:'2.0',id:4,method:'tools/call',params:{name:'snipduck_search',arguments:{q:''}}},{jsonrpc:'2.0',id:5,method:'unknown'},{jsonrpc:'2.0',id:6,method:'tools/call',params:{name:'not_a_tool'}},{jsonrpc:'2.0',id:7,method:'ping'}];
  child.stdin.end(messages.map(m=>JSON.stringify(m)).join('\n')+'\nnot-json\n');
  const exit=await new Promise((resolve,reject)=>{child.on('close',resolve);child.on('error',reject);});assert.equal(exit,0,stderr);
  const responses=stdout.trim().split('\n').map(line=>JSON.parse(line));assert.equal(responses.length,8);
- assert.equal(responses[0].result.serverInfo.name,'citeduck');assert.deepEqual(responses[1].result.tools.map(t=>t.name),['citeduck_search','citeduck_verify']);
+ assert.equal(responses[0].result.serverInfo.name,'snipduck');assert.deepEqual(responses[1].result.tools.map(t=>t.name),['snipduck_search','snipduck_verify']);
  assert.equal(JSON.parse(responses[2].result.content[0].text).verdict,'supported');assert.equal(responses[3].result.isError,true);assert.equal(responses[4].error.code,-32601);assert.equal(responses[5].error.code,-32602);assert.deepEqual(responses[6].result,{});assert.equal(responses[7].error.code,-32700);
 });

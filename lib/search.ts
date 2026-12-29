@@ -1,3 +1,4 @@
+import { createQueryCache } from './cache.ts';
 import { fetchHtml } from './http.ts';
 import { attribute, plainText, keywords, decodeHtml } from './text.ts';
 import { extractPage } from './extract.ts';
@@ -162,7 +163,7 @@ export async function fetchSource(url: string, title=''): Promise<Source> {
   const parsed=new URL(url);
   // The local demonstration uses the exact shared route fixture, never arbitrary local requests.
   if(isDemoUrl(parsed)) return extractPage(DEMO_HTML,url);
-  const response=await fetchHtml(url);
+  const response=await fetchHtml(url,0,Date.now()+7000);
   return extractPage(response.html,response.url,title);
 }
 export function validateQuery(query: unknown): string {
@@ -174,7 +175,7 @@ export function validateBudget(value: unknown = 800): number {
   if(!Number.isInteger(budget) || budget<1 || budget>4000) throw new Error('Budget must be a whole number between 1 and 4000.');
   return budget;
 }
-export async function search(query: string, budgetTokens=800, io: {discover: typeof discover; fetchSource: typeof fetchSource} = {discover,fetchSource}): Promise<EvidencePack> {
+async function searchUncached(query: string, budgetTokens=800, io: {discover: typeof discover; fetchSource: typeof fetchSource} = {discover,fetchSource}): Promise<EvidencePack> {
   query=validateQuery(query);budgetTokens=validateBudget(budgetTokens);
   const {hits,warnings}=await io.discover(query);
   const sources=await Promise.all(hits.slice(0,6).map(async hit=>{
@@ -187,4 +188,11 @@ export async function fetchEvidence(url: string, query: string, budgetTokens=800
   query=validateQuery(query);budgetTokens=validateBudget(budgetTokens);
   const source=await fetchSource(url);
   return packEvidence(query,budgetTokens,[source]);
+}
+
+// Test transports remain isolated from the live, per-process query cache.
+const cachedSearch=createQueryCache((query,budget)=>searchUncached(query,budget));
+export async function search(query:string,budgetTokens=800,io?:{discover:typeof discover;fetchSource:typeof fetchSource}):Promise<EvidencePack> {
+  query=validateQuery(query);budgetTokens=validateBudget(budgetTokens);
+  return io ? searchUncached(query,budgetTokens,io) : cachedSearch(query,budgetTokens);
 }

@@ -4,7 +4,7 @@ import http from 'node:http';
 import https from 'node:https';
 const ACCEPT='text/html,application/xhtml+xml,application/json,application/rss+xml,application/xml,text/xml,text/plain;q=0.8';
 const TEXT_CONTENT_TYPE=/^(?:text\/(?:html|plain|xml)|application\/(?:xhtml\+xml|rss\+xml|xml|json))(?:\s*;|$)/i;
-export const USER_AGENT='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 CiteDuck/1.0';
+export const USER_AGENT='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 SnipDuck/1.0';
 export function isPublicAddress(ip: string): boolean {
   const normalized=ip.toLowerCase();
   if(isIP(normalized)===4) {

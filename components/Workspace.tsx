@@ -1,52 +1,88 @@
 'use client';
-import { useRef, useState } from 'react';
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import { Brand, SiteNav } from './SiteNav';
 import type { EvidencePack, Verification } from '../lib/types';
-type Mode='search'|'verify'|'safety';
-const samples=['How do urban trees cool cities?','What is retrieval augmented generation?','How do heat pumps work?'];
-async function readResponse<T>(response: Response): Promise<T> { const data=await response.json();if(!response.ok) throw new Error(data.error ?? 'The request failed. Please try again.');return data; }
-function Icon({kind}:{kind:'search'|'check'|'shield'}) {return <span className="tab-icon" aria-hidden="true">{kind==='search'?'⌕':kind==='check'?'✓':'◇'}</span>;}
-export function Workspace() {
-  const [mode,setMode]=useState<Mode>('search');
-  const [query,setQuery]=useState('');const [budget,setBudget]=useState(800);
-  const [claim,setClaim]=useState('Urban trees cool streets by providing shade.');const [url,setUrl]=useState('');
-  const [pack,setPack]=useState<EvidencePack|null>(null);const [verification,setVerification]=useState<Verification|null>(null);
-  const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [copied,setCopied]=useState(false);const [copyError,setCopyError]=useState('');
-  const [origin,setOrigin]=useState<'live'|'demo'>('live');
-  const resultRef=useRef<HTMLDivElement>(null);
-  async function runSearch(event: React.FormEvent) {event.preventDefault();setBusy(true);setError('');setPack(null);setVerification(null);setOrigin('live');try {setPack(await readResponse<EvidencePack>(await fetch(`/api/search?q=${encodeURIComponent(query)}&budget=${budget}`)));}catch(e){setError(e instanceof Error?e.message:'Search unavailable.');}finally{setBusy(false);}}
-  async function runVerify(event: React.FormEvent) {event.preventDefault();setBusy(true);setError('');setPack(null);setVerification(null);setOrigin('live');try {const result=await readResponse<Verification>(await fetch('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({claim,...(url ? {url} : {})})}));setVerification(result);setPack(result.evidence);}catch(e){setError(e instanceof Error?e.message:'Verification unavailable.');}finally{setBusy(false);}}
-  async function runDemo() {setBusy(true);setError('');setPack(null);setVerification(null);setOrigin('demo');try {const demoUrl=`${window.location.origin}/demo/poisoned`;setPack(await readResponse<EvidencePack>(await fetch(`/api/fetch?url=${encodeURIComponent(demoUrl)}&q=urban+trees+cooling&budget=${budget}`)));}catch(e){setError(e instanceof Error?e.message:'Demo unavailable.');}finally{setBusy(false);}}
-  function switchMode(next:Mode) {if(busy)return;setMode(next);setPack(null);setVerification(null);setError('');setCopied(false);setCopyError('');}
-  async function copyPack() {try {await navigator.clipboard.writeText(JSON.stringify(verification ?? pack,null,2));setCopied(true);setTimeout(()=>setCopied(false),2000);}catch{setCopyError('Clipboard unavailable. Use the JSON view below to select and copy the response.');}}
-  const saving=pack && pack.savedTokens+pack.usedTokens>0 ? Math.round(pack.savedTokens/(pack.savedTokens+pack.usedTokens)*100) : 0;
-  const flags=pack ? [...new Map(pack.results.map(r=>[r.url,r.injectionFlags])).values()].flat() : [];
-  return <section className="workspace" id="workspace" aria-labelledby="workspace-title">
-    <div className="workspace-heading"><div><span className="eyebrow">THE PLAYGROUND</span><h2 id="workspace-title">A good question starts here.</h2></div><span className="live-label"><span className="status-dot"/> Live. Key-free. Agent-ready.</span></div>
-    <div className="workbench">
-      <div className="mode-tabs" role="tablist" aria-label="Playground tools">{([{key:'search',label:'Find evidence',icon:'search'},{key:'verify',label:'Check a claim',icon:'check'},{key:'safety',label:'Injection lab',icon:'shield'}] as const).map(t=><button key={t.key} type="button" role="tab" aria-selected={mode===t.key} aria-controls={`panel-${t.key}`} id={`tab-${t.key}`} tabIndex={mode===t.key?0:-1} disabled={busy} className={mode===t.key?'active':''} onKeyDown={event=>{const modes:Mode[]=['search','verify','safety'];if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();const next=modes[(modes.indexOf(mode)+(event.key==='ArrowRight'?1:2))%3];switchMode(next);document.getElementById(`tab-${next}`)?.focus();}}} onClick={()=>switchMode(t.key)}><Icon kind={t.icon}/>{t.label}</button>)}<span className="bench-label">a little signal, less noise</span></div>
-      <div className="composer-area" id={`panel-${mode}`} role="tabpanel" aria-labelledby={`tab-${mode}`}>
-        {mode==='search' && <form onSubmit={runSearch}><label className="field-label" htmlFor="query">What are you looking into?</label><div className="search-composer"><textarea id="query" placeholder="Ask a question. We’ll bring the receipts." value={query} maxLength={500} required onChange={e=>setQuery(e.target.value)} rows={2} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}}/><div className="composer-bottom"><span className="composer-hint"><span aria-hidden="true">↳</span> Exact quotes. Original sources.</span><button className="primary-button" disabled={busy || !query.trim()}>{busy?'Searching…':'Find evidence'} <span aria-hidden="true">↗</span></button></div></div><div className="query-suggestions"><span>Try a little curiosity</span>{samples.map((s,i)=><button type="button" key={s} disabled={busy} onClick={()=>setQuery(s)}>{['Urban tree cooling','RAG, explained','Heat pumps'][i]} <span aria-hidden="true">↗</span></button>)}</div></form>}
-        {mode==='verify' && <form onSubmit={runVerify}><label className="field-label" htmlFor="claim">A claim worth checking.</label><div className="search-composer"><textarea id="claim" required maxLength={500} value={claim} onChange={e=>setClaim(e.target.value)} rows={2}/><div className="composer-bottom"><span className="composer-hint">Numbers, dates & negation checked.</span><button className="primary-button" disabled={busy || !claim.trim()}>{busy?'Checking…':'Check claim'} <span aria-hidden="true">✓</span></button></div></div><label className="url-label" htmlFor="source-url">Source URL <span>optional · leave blank to search the web</span></label><input id="source-url" className="url-input" type="url" placeholder="https://example.com/article" value={url} onChange={e=>setUrl(e.target.value)}/><button type="button" className="text-button" disabled={busy} onClick={()=>setUrl(`${window.location.origin}/demo/poisoned`)}>Use the local demo source ↗</button></form>}
-        {mode==='safety' && <div className="safety-intro"><div><span className="lab-badge">CONTROLLED EXPERIMENT</span><h3>What if the page talks back?</h3><p>Our demo article has useful facts about urban trees, plus hidden instructions and a visible attempt to hijack your agent. Extract it and inspect what stays.</p><a href="/demo/poisoned" target="_blank" rel="noreferrer">Inspect the poisoned page ↗</a></div><div className="safety-action"><span className="safety-symbol" aria-hidden="true">◇</span><button className="primary-button" type="button" onClick={runDemo} disabled={busy}>{busy?'Inspecting…':'Run safety demo'} <span aria-hidden="true">↗</span></button><span>Local fixture · no web search needed</span></div></div>}
-        <div className="budget-row"><div className="budget-label"><label htmlFor="budget">Your token budget</label><span>Room for the useful bits.</span></div><input id="budget" type="range" min="100" max="2000" step="100" value={budget} onChange={e=>setBudget(Number(e.target.value))} disabled={busy || mode==='verify'} aria-describedby="budget-value"/><output id="budget-value" htmlFor="budget" className="budget-value">{mode==='verify'?'1,600':budget.toLocaleString()} <span>tokens</span></output></div>
-      </div>
-      <div ref={resultRef} className="results-area" aria-live="polite" aria-busy={busy}>
-        {error && <div role="alert" className="error-panel"><strong>We couldn’t complete that request.</strong><p>{error}</p><span>Try again, or use the Injection lab for a local demonstration.</span></div>}
-        {busy && <div className="loading-state"><span className="loading-duck" aria-hidden="true">✳</span><strong>{mode==='verify'?'Following the claim to its source…':mode==='safety'?'Separating the facts from the instructions…':'Finding the passages worth keeping…'}</strong><p>Fetching, filtering, and fitting the evidence to your budget.</p></div>}
-        {!pack && !busy && !error && <div className="empty-state"><span className="empty-icon" aria-hidden="true">❞</span><div><h3>A place for the proof.</h3><p>{mode==='verify'?'Check a claim to see its verdict and deciding quote.':mode==='safety'?'Run the experiment to see clean evidence and reported injection flags.':'Your evidence pack will land here. Every quote comes with a source.'}</p></div><span className="empty-pill">Evidence, thoughtfully packed.</span></div>}
-        {pack && <>
-          <div className="pack-topline"><div><span className="eyebrow">{origin==='demo'?'LOCAL DEMO · REAL EXTRACTION':'YOUR EVIDENCE PACK'}</span><h3>{verification?'The claim, checked.':pack.results.length?'Just the useful bits.':'No evidence found.'}</h3></div><button type="button" className="outline-button" onClick={copyPack}>{copied?'Copied ✓':'Copy JSON'} <span aria-hidden="true">⧉</span></button></div>
-          {copyError && <p role="alert">{copyError}</p>}
-          <div className="pack-stats"><div><span className="stat-value">{pack.usedTokens.toLocaleString()}<small> / {pack.budgetTokens.toLocaleString()}</small></span><span>tokens used</span></div><div><span className="stat-value terracotta">{pack.savedTokens.toLocaleString()}</span><span>tokens saved vs. fetched pages</span></div><div className="savings-stat"><span className="savings-label">{saving}% lighter</span><meter min={0} max={100} value={saving} aria-label="Percentage of tokens saved"/></div></div>
-          {verification && <article className={`verdict-panel ${verification.verdict}`}><span className="verdict-stamp">{verification.verdict==='supported'?'✓':verification.verdict==='contradicted'?'×':'?'} {verification.verdict}</span><div><h4>{verification.claim}</h4><p>{verification.explanation}</p>{verification.quote && <blockquote>“{verification.quote}”</blockquote>}{verification.source && <a href={verification.source.url} target="_blank" rel="noreferrer">{verification.source.title} ↗</a>}<small>Deterministic lexical heuristic · inspect the quote before relying on the verdict.</small></div></article>}
-          {flags.length>0 && <div className="injection-report"><div><span className="lab-badge">INJECTION FILTER</span><strong>{flags.reduce((s,f)=>s+f.count,0)} suspicious blocks removed</strong><span>Excluded from quotes. Examples below are untrusted page content.</span></div><details><summary>Inspect flags</summary>{flags.map((f,i)=><div className="flag-detail" key={i}><strong>{f.type} · {f.count} detected</strong>{f.examples.map((x,j)=><code key={j}>{x}</code>)}</div>)}</details></div>}
-          <div className="evidence-grid">{pack.results.map((result,i)=><article className="evidence-card" key={`${result.url}-${i}`}><div className="evidence-card-top"><span className="source-index">{String(i+1).padStart(2,'0')}</span><span className={`freshness ${result.freshness}`}>{result.publishedAt?new Date(result.publishedAt).toISOString().slice(0,10):'Date unknown'} · {result.freshness}</span><span className="quote-tokens">{result.tokens} tokens</span></div><blockquote><span className="quote-mark" aria-hidden="true">“</span>{result.quote}</blockquote><a className="source-link" href={result.url} target="_blank" rel="noreferrer"><span className="source-favicon" aria-hidden="true">↗</span><span><strong>{result.title}</strong><span>{new URL(result.url).hostname}</span></span><span aria-hidden="true">↗</span></a></article>)}</div>
-          {pack.warnings.length>0 && <div className="warnings"><strong>Retrieval notes</strong><ul>{pack.warnings.map((w,i)=><li key={i}>{w}</li>)}</ul></div>}
-          {verification && <p className="heuristic-note">Lexical matching can miss paraphrases, context, and attribution. “Unsupported” means the retrieved text does not establish the claim.</p>}
-          <details className="json-details"><summary>View agent-ready JSON <span className="mono">application/json</span></summary><pre>{JSON.stringify(verification ?? pack,null,2)}</pre></details>
-        </>}
-      </div>
-      <div className="bench-footer"><span><span className="status-dot"/> Bing search · DuckDuckGo fallback</span><span>Source text is untrusted. Always inspect the evidence.</span></div>
-    </div>
-  </section>;
+
+type Mode = 'search' | 'verify' | 'safety';
+const samples = ['Urban tree cooling', 'Retrieval augmented generation', 'Heat pump efficiency'];
+async function readResponse<T>(response: Response): Promise<T> {
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error ?? 'The request failed. Please try again.');
+  return data;
+}
+function SearchIcon() {
+  return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>;
+}
+export function Workspace({ mode = 'search' }: { mode?: Mode }) {
+  const [query, setQuery] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [claim, setClaim] = useState('Urban trees cool streets by providing shade.');
+  const [url, setUrl] = useState('/demo/poisoned');
+  const [pack, setPack] = useState<EvidencePack | null>(null);
+  const [verification, setVerification] = useState<Verification | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [copyStatus, setCopyStatus] = useState('');
+  const initialSearch = useRef(false);
+
+  async function runSearch(event?: React.FormEvent, nextQuery = query) {
+    event?.preventDefault();
+    if (!nextQuery.trim()) return;
+    setQuery(nextQuery); setSubmitted(true); setBusy(true); setError(''); setPack(null);
+    window.history.replaceState(null, '', `/?q=${encodeURIComponent(nextQuery)}`);
+    try { setPack(await readResponse<EvidencePack>(await fetch(`/api/search?q=${encodeURIComponent(nextQuery)}&budget=800`))); }
+    catch (e) { setError(e instanceof Error ? e.message : 'Search unavailable.'); }
+    finally { setBusy(false); }
+  }
+  useEffect(() => {
+    if (initialSearch.current || mode !== 'search') return;
+    initialSearch.current = true;
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (q) void runSearch(undefined, q.slice(0, 500));
+  }, [mode]);
+  async function runTool(event?: React.FormEvent) {
+    event?.preventDefault(); setBusy(true); setError(''); setPack(null); setVerification(null);
+    try {
+      if (mode === 'verify') {
+        const result = await readResponse<Verification>(await fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ claim, ...(url ? { url: new URL(url, window.location.origin).href } : {}) }) }));
+        setVerification(result); setPack(result.evidence);
+      } else {
+        setPack(await readResponse<EvidencePack>(await fetch(`/api/fetch?url=${encodeURIComponent(`${window.location.origin}/demo/poisoned`)}&q=urban+trees+cooling&budget=800`)));
+      }
+    } catch (e) { setError(e instanceof Error ? e.message : 'Request unavailable.'); }
+    finally { setBusy(false); }
+  }
+  async function copyJSON() {
+    try { await navigator.clipboard.writeText(JSON.stringify(verification ?? pack, null, 2)); setCopyStatus('Copied'); }
+    catch { setCopyStatus('Select and copy the JSON below.'); }
+  }
+  const home = mode === 'search' && !submitted;
+  const searchForm = <form className="search-pill" role="search" onSubmit={runSearch}>
+    <SearchIcon/><label className="sr-only" htmlFor="query">Search the web for evidence</label>
+    <input id="query" name="q" type="search" placeholder="What would you like to know?" value={query} required maxLength={500} onChange={e => setQuery(e.target.value)}/>
+    <button className="primary-button" disabled={busy || !query.trim()}>{busy ? 'Searching…' : 'Search'}</button>
+  </form>;
+  return <div className={`app-shell ${home ? 'home-shell' : ''}`}>
+    {!home && <header className={`topbar ${mode === 'search' ? 'results-bar' : ''}`}><Brand/>{mode === 'search' && searchForm}<SiteNav/></header>}
+    <main id="main" className={home ? 'home-main' : mode === 'search' ? 'results-main' : 'tool-page'}>
+      {home ? <div className="home-search"><Image className="home-logo" src="/logo.webp" width={112} height={112} alt="" priority/><h1 className="wordmark">SnipDuck</h1><p className="tagline">Search that snips the proof.</p>{searchForm}<div className="example-chips" aria-label="Example searches">{samples.map(s => <button key={s} type="button" onClick={() => void runSearch(undefined, s)}>{s}</button>)}</div></div> : <>
+        {mode === 'verify' && <><h1>Claim check</h1><p className="intro">A claim, a source, and the passage behind the verdict.</p><form className="tool-form" onSubmit={runTool}><label htmlFor="claim">Claim</label><textarea id="claim" value={claim} onChange={e => setClaim(e.target.value)} required maxLength={500} rows={3}/><label htmlFor="source-url">Source URL <span className="muted">(optional — leave blank to search)</span></label><input id="source-url" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://example.com/article"/><div className="form-actions"><button className="primary-button" disabled={busy || !claim.trim()}>{busy ? 'Checking…' : 'Check claim'}</button><button className="text-button" type="button" onClick={() => setUrl('/demo/poisoned')}>Use local demo</button></div></form></>}
+        {mode === 'safety' && <><h1>Injection lab</h1><p className="intro">A page can contain facts and instructions aimed at your agent. See what gets removed.</p><div className="lab-panel"><span className="badge">Local fixture · real extraction</span><p>This demo mixes facts about urban trees with hidden instructions and a visible hijack attempt. The filter reports suspicious blocks separately from the evidence.</p><div className="form-actions"><button className="primary-button" onClick={() => void runTool()} disabled={busy}>{busy ? 'Inspecting…' : 'Run safety demo'}</button><a href="/demo/poisoned" target="_blank" rel="noreferrer">Inspect source ↗</a></div><p className="muted small">Heuristic filtering cannot guarantee protection against every injection.</p></div></>}
+        <section className="results" aria-label="Evidence results" aria-live="polite" aria-busy={busy}>
+          {busy && <p role="status" className="status-message">{mode === 'search' ? 'Finding sources and snipping the proof…' : 'Reading the source and checking the evidence…'}</p>}
+          {error && <div role="alert" className="notice"><p>{error}</p><button className="text-button" onClick={() => mode === 'search' ? void runSearch() : void runTool()}>Try again</button></div>}
+          {verification && <article className="verdict"><span className="badge">{verification.verdict}</span><h2>{verification.claim}</h2><p>{verification.explanation}</p>{verification.quote && <blockquote>“{verification.quote}”</blockquote>}{verification.source && <a href={verification.source.url} target="_blank" rel="noreferrer">{verification.source.title} ↗</a>}<p className="muted small">Deterministic lexical heuristic. Inspect the quote before relying on the verdict.</p></article>}
+          {pack && <>
+            <div className="token-summary"><p>{pack.usedTokens.toLocaleString()} tokens used, {pack.savedTokens.toLocaleString()} saved vs full pages</p><div className="token-track" role="meter" aria-label="Evidence tokens retained versus full pages" aria-valuemin={0} aria-valuemax={Math.max(1, pack.usedTokens + pack.savedTokens)} aria-valuenow={pack.usedTokens} aria-valuetext={`${pack.usedTokens} tokens used, ${pack.savedTokens} saved vs full pages`}><span style={{ width: `${pack.usedTokens / Math.max(1, pack.usedTokens + pack.savedTokens) * 100}%` }}/></div></div>
+            {!pack.results.length && <p className="notice">No evidence found. Try another question or run the local Injection lab.</p>}
+            {pack.results.map((result, i) => <article className="search-result" key={`${result.url}-${i}`}><h2><a href={result.url} target="_blank" rel="noreferrer">{result.title}</a></h2><p className="source-meta">{new URL(result.url).hostname.replace(/^www\./, '')} <span aria-hidden="true">·</span> {result.publishedAt ? new Date(result.publishedAt).toISOString().slice(0, 10) : 'Date unknown'}</p><blockquote>{result.quote}</blockquote><div className="result-badges"><span className="badge">{result.tokens} tokens</span><span className="badge">{result.freshness}</span>{result.injectionFlags.length > 0 && <span className="badge injection-badge">Injection filtered</span>}</div>{mode === 'safety' && result.injectionFlags.length > 0 && i === pack.results.findIndex(r => r.url === result.url) && <details className="flag-details"><summary>Inspect removed blocks (untrusted content)</summary>{result.injectionFlags.map((flag, j) => <div key={j}><p>{flag.type} · {flag.count} removed</p>{flag.examples.map((example, k) => <code key={k}>{example}</code>)}</div>)}</details>}</article>)}
+            {pack.warnings.length > 0 && <details className="retrieval-notes"><summary>Retrieval notes ({pack.warnings.length})</summary><ul>{pack.warnings.map((warning, i) => <li key={i}>{warning}</li>)}</ul></details>}
+            <details className="json-details"><summary>Evidence JSON</summary><button className="text-button" onClick={copyJSON}>Copy JSON</button><span role="status" className="small">{copyStatus}</span><pre>{JSON.stringify(verification ?? pack, null, 2)}</pre></details>
+          </>}
+        </section>
+      </>}
+    </main>
+    {home && <footer className="home-footer"><SiteNav/></footer>}
+  </div>;
 }

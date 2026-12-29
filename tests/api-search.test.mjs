@@ -108,7 +108,7 @@ test('search fetches all six merged sources and preserves discovery warnings',as
  const fetched=[];
  const found=await search('urban trees',800,{
   discover:async()=>({hits:Array.from({length:6},(_,i)=>row(i)),warnings:['bing-rss: unavailable']}),
-  fetchSource:async url=>{fetched.push(url);return {url,title:'Trees',text:`Urban trees improve cooling at site ${url.at(-1)}.`,publishedAt:null,freshness:'unknown',injectionFlags:[],fullTokens:50};}
+  fetchSource:async url=>{fetched.push(url);return {url,title:'Trees',text:`Urban trees improve cooling at site ${url.at(-1)} through shade and water evaporation. Each site ${url.at(-1)} reports a different measured temperature of ${20+Number(url.at(-1))} degrees with its own observations.`,publishedAt:null,freshness:'unknown',injectionFlags:[],fullTokens:50};}
  });
  assert.equal(fetched.length,6);assert.equal(new Set(found.results.map(hit=>hit.url)).size,6);assert.deepEqual(found.warnings,['bing-rss: unavailable']);
 });
