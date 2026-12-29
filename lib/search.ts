@@ -1,0 +1,84 @@
+import { fetchHtml } from './http.ts';
+import { attribute, plainText, keywords } from './text.ts';
+import { extractPage } from './extract.ts';
+import { packEvidence } from './rank.ts';
+import { DEMO_HTML, isDemoUrl } from './demo.ts';
+import type { EvidencePack, Source } from './types.ts';
+export type SearchHit = {title:string;url:string;snippet:string};
+function unwrapLink(href: string, provider: 'bing'|'duckduckgo'): string | null {
+  try {
+    let url=new URL(href,provider==='bing' ? 'https://www.bing.com' : 'https://lite.duckduckgo.com');
+    if(provider==='duckduckgo' && url.searchParams.has('uddg')) url=new URL(url.searchParams.get('uddg')!);
+    if(provider==='bing' && url.pathname.startsWith('/ck/') && url.searchParams.has('u')) {
+      const encoded=url.searchParams.get('u')!; url=new URL(encoded.startsWith('a1') ? Buffer.from(encoded.slice(2),'base64url').toString() : encoded);
+    }
+    if(!['http:','https:'].includes(url.protocol) || url.username || url.password || /(^|\.)(?:bing\.com|duckduckgo\.com|microsoft\.com)$/.test(url.hostname)) return null;
+    url.hash='';
+    return url.href;
+  } catch {return null;}
+}
+export function parseSearchResults(html: string, provider: 'bing'|'duckduckgo'): SearchHit[] {
+  const results: SearchHit[]=[];
+  if(provider==='bing') {
+    for(const block of html.matchAll(/<li\b[^>]*class\s*=\s*["'][^"']*\bb_algo\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
+      const h2=block[1].match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i)?.[1] ?? '';
+      const a=h2.match(/<a\b([^>]*)>([\s\S]*?)<\/a>/i);
+      const href=a && attribute(a[1],'href'); const url=href && unwrapLink(href,provider);
+      if(url && a) results.push({url,title:plainText(a[2]),snippet:plainText(block[1].match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? '')});
+    }
+  } else {
+    for(const a of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      if(!/\b(?:result-link|result__a)\b/.test(attribute(a[1],'class') ?? '')) continue;
+      const href=attribute(a[1],'href');const url=href && unwrapLink(href,provider);
+      if(url) results.push({url,title:plainText(a[2]),snippet:''});
+    }
+  }
+  return results.filter((r,i,all)=>all.findIndex(x=>x.url===r.url)===i).slice(0,6);
+}
+export async function discover(query: string, load: typeof fetchHtml = fetchHtml): Promise<{hits:SearchHit[];warnings:string[]}> {
+  const warnings: string[]=[];
+  for(const provider of ['bing','duckduckgo'] as const) {
+    try {
+      const endpoint=provider==='bing' ? `https://www.bing.com/search?q=${encodeURIComponent(query)}&count=6` : `https://lite.duckduckgo.com/lite/?q=${encodeURIComponent(query)}`;
+      const {html}=await load(endpoint);
+      const queryTerms=[...new Set(keywords(query))];
+      const hits=parseSearchResults(html,provider).filter(hit=>{
+        const words=new Set(keywords(`${hit.title} ${hit.snippet}`));
+        return queryTerms.filter(term=>words.has(term)).length>=Math.min(2,Math.ceil(queryTerms.length/2));
+      });
+      if(hits.length) return {hits,warnings};
+      warnings.push(`${provider}: no parseable results matching query terms; the provider may be blocking or rewriting the query.`);
+    } catch(error) {warnings.push(`${provider}: ${error instanceof Error ? error.message : 'Search unavailable.'}`);}
+  }
+  return {hits:[],warnings};
+}
+export async function fetchSource(url: string, title=''): Promise<Source> {
+  const parsed=new URL(url);
+  // The local demonstration uses the exact shared route fixture, never arbitrary local requests.
+  if(isDemoUrl(parsed)) return extractPage(DEMO_HTML,url);
+  const response=await fetchHtml(url);
+  return extractPage(response.html,response.url,title);
+}
+export function validateQuery(query: unknown): string {
+  if(typeof query!=='string' || !query.trim() || query.trim().length>500) throw new Error('Enter a query between 1 and 500 characters.');
+  return query.trim();
+}
+export function validateBudget(value: unknown = 800): number {
+  const budget=Number(value);
+  if(!Number.isInteger(budget) || budget<1 || budget>4000) throw new Error('Budget must be a whole number between 1 and 4000.');
+  return budget;
+}
+export async function search(query: string, budgetTokens=800, io: {discover: typeof discover; fetchSource: typeof fetchSource} = {discover,fetchSource}): Promise<EvidencePack> {
+  query=validateQuery(query);budgetTokens=validateBudget(budgetTokens);
+  const {hits,warnings}=await io.discover(query);
+  const sources=await Promise.all(hits.slice(0,4).map(async hit=>{
+    try {const source=await io.fetchSource(hit.url,hit.title); if(!source.text) warnings.push(`${hit.url}: no readable text after filtering.`);return source;}
+    catch(error){warnings.push(`${hit.url}: ${error instanceof Error ? error.message : 'Page unavailable.'}`);return null;}
+  }));
+  return packEvidence(query,budgetTokens,sources.filter((s):s is Source=>s!==null),warnings);
+}
+export async function fetchEvidence(url: string, query: string, budgetTokens=800): Promise<EvidencePack> {
+  query=validateQuery(query);budgetTokens=validateBudget(budgetTokens);
+  const source=await fetchSource(url);
+  return packEvidence(query,budgetTokens,[source]);
+}

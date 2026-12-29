@@ -1,0 +1,116 @@
+{
+  "server": "next start --hostname 0.0.0.0",
+  "origin": "http://localhost:3000",
+  "node": "v24.22.1",
+  "checks": {
+    "tests": 62,
+    "passed": 62,
+    "typecheck": "passed",
+    "productionBuild": "passed"
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "path": "/api/search?q=How+do+urban+trees+cool+cities&budget=800"
+    },
+    "httpStatus": 200,
+    "date": "Tue, 29 Dec 2026 16:31:24 GMT",
+    "query": "How do urban trees cool cities",
+    "budgetTokens": 800,
+    "usedTokens": 800,
+    "savedTokens": 35286,
+    "resultCount": 16,
+    "sources": [
+      "https://www.treesforcities.org/resources/how-urban-trees-turn-down-the-heat",
+      "https://www.wri.org/insights/urban-trees-cooling-potential"
+    ],
+    "warnings": [
+      "https://www.fs.usda.gov/nrs/pubs/jrnl/2025/nrs_2025_alonzo_001.pdf: Source is not an HTML or text page.",
+      "https://theconversation.com/urban-trees-cool-the-worlds-cities-more-than-we-thought-but-we-cant-rely-on-them-alone-281866: no readable text after filtering."
+    ]
+  },
+  "verify": {
+    "request": {
+      "method": "POST",
+      "path": "/api/verify",
+      "body": {
+        "claim": "Trees cool cities by providing shade.",
+        "url": "https://www.treesforcities.org/resources/how-urban-trees-turn-down-the-heat"
+      }
+    },
+    "httpStatus": 200,
+    "date": "Tue, 29 Dec 2026 16:31:58 GMT",
+    "verdict": "supported",
+    "quote": "Trees cool cities in three key ways: by providing shade, releasing water vapour through transpiration, and reducing the amount of heat absorbed by hard surfaces.",
+    "source": {
+      "title": "How Urban Trees Cool Cities and Reduce Urban Heat | Trees for Cities",
+      "url": "https://www.treesforcities.org/resources/how-urban-trees-turn-down-the-heat"
+    },
+    "confidence": 1,
+    "method": "deterministic-lexical",
+    "warnings": [
+      "Heuristic verdict: lexical matching cannot establish truth or resolve paraphrases, attribution, or complex reasoning."
+    ],
+    "evidence": {
+      "budgetTokens": 1600,
+      "usedTokens": 1115,
+      "savedTokens": 1130,
+      "resultCount": 19,
+      "sources": [
+        "https://www.treesforcities.org/resources/how-urban-trees-turn-down-the-heat"
+      ],
+      "warnings": []
+    }
+  },
+  "searchBasedVerificationAttempts": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/verify",
+        "body": {
+          "claim": "Trees cool cities by providing shade."
+        }
+      },
+      "httpStatus": 200,
+      "date": "Tue, 29 Dec 2026 16:31:24 GMT",
+      "verdict": "unsupported",
+      "quote": null,
+      "budgetTokens": 1600,
+      "usedTokens": 0,
+      "savedTokens": 0,
+      "resultCount": 0,
+      "sources": [],
+      "warnings": [
+        "bing: no parseable results matching query terms; the provider may be blocking or rewriting the query.",
+        "duckduckgo: no parseable results matching query terms; the provider may be blocking or rewriting the query."
+      ]
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/api/verify",
+        "body": {
+          "claim": "Urban trees cool cities."
+        }
+      },
+      "httpStatus": 200,
+      "date": "Tue, 29 Dec 2026 16:31:59 GMT",
+      "verdict": "unsupported",
+      "quote": null,
+      "budgetTokens": 1600,
+      "usedTokens": 0,
+      "savedTokens": 0,
+      "resultCount": 0,
+      "sources": [],
+      "warnings": [
+        "bing: no parseable results matching query terms; the provider may be blocking or rewriting the query.",
+        "duckduckgo: no parseable results matching query terms; the provider may be blocking or rewriting the query."
+      ]
+    }
+  ],
+  "limitations": [
+    "HTML providers can intermittently block or rewrite queries; warnings are preserved.",
+    "Proxy mode requires a trusted egress proxy enforcing public-destination DNS/IP policy.",
+    "Verification confidence is lexical coverage, not a calibrated truth probability."
+  ]
+}
