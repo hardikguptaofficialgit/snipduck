@@ -328,3 +328,22 @@ Validation: **154/154 tests pass**, strict typecheck and production build pass. 
 Screenshots: [landing desktop](./evidence/snow-landing-desktop.png), [landing mobile](./evidence/snow-landing-mobile.png), [results desktop](./evidence/snow-results-desktop.png), [results mobile](./evidence/snow-results-mobile.png). Reproduce against `npm run start -- --port 3002` with `PLAYWRIGHT_MODULE=/path/to/playwright CHROME_PATH=/path/to/chrome AUDIT_URL=http://127.0.0.1:3002 node scripts/snow-audit.cjs`. This workspace's standard Playwright Chromium supports the local production server; its special workspace browser blocks loopback navigation.
 
 Final [validation summary](./evidence/snow-validation.json) records all checks and screenshots.
+
+## Simple search results trace · 2026-12-30
+
+This supersedes the answer-first search presentation introduced in `36e6fcd`. Search now shows the compact search bar, existing search options, token meter line, and one glass card for **every passage in `pack.results`, in response order**. Each card contains the exact quote, linked source title, domain, publication date (or “Date unknown”), token count, and an injection flag when present. There is no Snip summary hero, source grouping, show-more limit, answer-span highlighting, client relevance cutoff, deduplication, or “Sources checked” threshold notice. Empty results offer query/filter/budget guidance; retrieval warnings remain available below the list.
+
+The snow background, borderless Apple glass, keyboard focus indicators, budget slider, freshness/domain filters, Markdown/JSON/share export, device history, claim check, benchmarks, agent playground, shortcuts and PWA remain. No API routes, MCP tools, response fields, retrieval, ranking or backend packing logic changed. The UI displays all returned evidence regardless of score; existing API packing behavior remains intact. No borders, shadows, gradients, glow or hover transforms were added.
+
+Validation: **158/158 tests pass**, including four new rendered-component regressions for exact quote/order, eight same-source/low-score/zero-score passages, metadata, injection flags, escaped source text, invalid dates, empty results and retrieval warnings. Existing backend/helper tests remain green. Strict typecheck and production build pass. Logs: [tests](./evidence/simple-tests.txt), [typecheck](./evidence/simple-typecheck.txt), [build](./evidence/simple-build.txt).
+
+Current screenshots: [landing desktop](./evidence/simple-landing-desktop.png), [landing mobile](./evidence/simple-landing-mobile.png), [results desktop](./evidence/simple-results-desktop.png), [results mobile](./evidence/simple-results-mobile.png). Screenshots replay the preserved real response from `evidence/snipduck-browser.json` in Chromium only; synthetic packs exercise display edge cases. No fixture or fallback was added to production search. Browser checks exercise exports, filter propagation, history replay, complete ungrouped results, empty/error states, verify, injection lab, benchmarks, playground, responsive widths 320–1440 and computed design restrictions. The separate snow audit covers every route, reduced motion, focus, snow and glass styling. Local verification/extraction run through real APIs.
+
+Reproduce against `npm run start -- --port 3002`:
+
+```sh
+PLAYWRIGHT_MODULE=/path/to/playwright CHROME_PATH=/path/to/chrome AUDIT_URL=http://127.0.0.1:3002 node scripts/simple-audit.cjs
+PLAYWRIGHT_MODULE=/path/to/playwright CHROME_PATH=/path/to/chrome AUDIT_URL=http://127.0.0.1:3002 node scripts/simple-snow-audit.cjs
+```
+
+Browser validation: **22 results/interaction checks + 50 snow/all-route checks pass**, with zero page errors and zero artwork requests. Reports: [simple results](./evidence/simple-browser.json), [snow and all routes](./evidence/simple-snow-browser.json). Earlier audit scripts/reports describe their historical UI; use the scripts above for this revision.

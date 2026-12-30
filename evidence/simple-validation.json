@@ -1,0 +1,34 @@
+{
+  "recordedAt": "2026-12-30T03:54:58.163530+00:00",
+  "tests": {
+    "passed": 158,
+    "failed": 0,
+    "log": "simple-tests.txt"
+  },
+  "typecheck": {
+    "passed": true,
+    "log": "simple-typecheck.txt"
+  },
+  "productionBuild": {
+    "passed": true,
+    "log": "simple-build.txt"
+  },
+  "browser": {
+    "resultsChecks": 22,
+    "snowAndRouteChecks": 50,
+    "pageErrors": [],
+    "artworkRequests": [],
+    "reports": [
+      "simple-browser.json",
+      "simple-snow-browser.json"
+    ]
+  },
+  "screenshots": [
+    "simple-landing-desktop.png",
+    "simple-landing-mobile.png",
+    "simple-results-desktop.png",
+    "simple-results-mobile.png"
+  ],
+  "scope": "UI only; all API/MCP contracts, retrieval, ranking and backend packing unchanged. Every returned passage displayed in original order without client score filtering, grouping, truncation or highlighting.",
+  "searchScreenshotEvidence": "Browser-only replay of preserved live search response; no new live-provider reliability claim."
+}
