@@ -33,9 +33,9 @@ agent can call it directly. Zero API keys, zero paid services.
   providers block datacenter IPs (Brave 429, DuckDuckGo 403), so provider
   chain became Bing RSS → Wikipedia API → HN Algolia API → Brave → Bing HTML → DuckDuckGo lite, each with a
   query-overlap quality check so spam/dictionary results trigger fallback.
-- 111 deterministic tests, strict TypeScript, production build green.
+- 158 deterministic tests, strict TypeScript, production build green.
 
 ## Links
 - Repo: https://github.com/hardikguptaofficialgit/snipduck
-- Demo: <deployed URL>
-- Video: <video URL>
+- Demo: https://snipduck.takealookatmy.cv
+- Video: see GitHub release v1.0.0 (snipduck-demo.mp4)
